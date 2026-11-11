@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Maggie and Gideon//Wedding//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:maggie-gideon-wedding-20270807
+DTSTAMP:20261110T180000Z
+DTSTART;VALUE=DATE:20270807
+DTEND;VALUE=DATE:20270808
+SUMMARY:Maggie & Gideon's Wedding
+LOCATION:Pierson\, Michigan
+DESCRIPTION:A summer evening of love\, dinner\, and dancing.
+ Exact arrival time and address to follow with your invitation.
+END:VEVENT
+END:VCALENDAR
