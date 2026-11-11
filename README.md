@@ -12,6 +12,16 @@ A standalone React + TypeScript website, built with Vite for static hosting on C
 
 `node_modules` is intentionally not included: it contains installed, platform-specific development packages and should not be uploaded to GitHub. `npm ci` installs the exact locked dependencies on Windows, macOS, Linux, or Cloudflare. No browser assets depend on a third-party CDN.
 
+## Updating an existing GitHub deployment
+
+This export adds wildflower illustrations to the postcard, story, and RSVP sections. If your repository still matches the earlier export, only these application files need updating:
+
+- Replace `src/App.tsx`.
+- Replace `src/styles.css`.
+- Add `src/wildflowers.tsx`.
+
+If you made other copy or layout edits in GitHub, merge these changes instead of overwriting those edits. Dependencies and Cloudflare build settings are unchanged. Pushing to the connected production branch triggers a live Cloudflare deployment.
+
 ## Local setup
 
 Install Node.js 22.13 or newer (Node 22 LTS recommended). In a terminal opened in this folder:
@@ -61,6 +71,7 @@ The site has no hardcoded hosting address; it works at the root of a Pages addre
 | File | Purpose |
 | --- | --- |
 | `src/App.tsx` | All wedding copy, sections, menu, countdown, and links |
+| `src/wildflowers.tsx` | Decorative wildflower illustrations |
 | `src/styles.css` | Colors, typography, layout, checkerboards, mirrorball, and mobile styles |
 | `index.html` | Browser title and description |
 | `public/images/garden-party.png` | Illustrative reception photo |
