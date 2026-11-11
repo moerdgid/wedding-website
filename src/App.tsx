@@ -105,8 +105,8 @@ export default function App() {
           </div>
           <figure className="postcard">
             <img
-              src="/images/garden-party.png"
-              alt="An imagined garden reception with twinkling lights, a white tent, and a checkerboard dance floor"
+              src="/images/beachshot.jpg"
+              alt="A picture of Maggie and Gideon, shortly after she said yes."
               fetchPriority="high"
             />
             <div className="postmark" aria-hidden="true">
@@ -129,20 +129,19 @@ export default function App() {
           <div className="record-art" aria-hidden="true">
             <div className="record">
               <div className="record-label">
-                <span>MAGGIE & GIDEON</span>
+                <span>EST. 2019</span>
                 <Star />
                 <b>
-                  our kind
+                  Maggie & Gideon
                   <br />
-                  of love song
                 </b>
                 <small>SIDE A • 08.07.27</small>
               </div>
             </div>
             <span className="record-note">
-              For the record,
+              Come rain
               <br />
-              we’re getting married.
+              or come shine
             </span>
             <Star className="record-star" />
           </div>
@@ -151,10 +150,6 @@ export default function App() {
               {wedding.celebration.eyebrow} <span className="little-line" />
             </p>
             <h2>
-              {wedding.celebration.heading[0]}
-              <br />
-              {wedding.celebration.heading[1]}
-              <br />
               <em className="highlight">{wedding.celebration.highlight}</em>
             </h2>
             <p>{wedding.celebration.description}</p>
@@ -192,11 +187,7 @@ export default function App() {
         <section id="our-story" className="story wrap section-space">
           <div className="story-heading">
             <p className="eyebrow">{wedding.story.eyebrow}</p>
-            <h2>
-              {wedding.story.heading}
-              <br />
-              <em>{wedding.story.highlight}</em>
-            </h2>
+            <h2>{wedding.story.heading}</h2>
             <p>{wedding.story.description}</p>
             <Wildflowers className="story-flowers" />
           </div>
@@ -238,7 +229,7 @@ export default function App() {
             </div>
           </div>
           <div className="faq">
-            <h3>A few good things to know</h3>
+            <h3>The finer details</h3>
             {wedding.travel.faqs.map((faq) => (
               <details key={faq.question}>
                 <summary>
@@ -259,7 +250,6 @@ export default function App() {
             <h2>
               {wedding.rsvp.heading}
               <br />
-              <em>{wedding.rsvp.highlight}</em>
             </h2>
             <p>
               {wedding.rsvp.description}

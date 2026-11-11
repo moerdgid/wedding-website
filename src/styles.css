@@ -312,7 +312,7 @@ em {
 .mirrorball {
   position: absolute;
   left: -30px;
-  top: -60px;
+  top: -80px;
   width: 70px;
   height: 150px;
   z-index: 1;
@@ -460,7 +460,7 @@ em {
   margin-bottom: 8px;
 }
 .record-label b {
-  font: italic 24px/1 var(--serif);
+  font: italic 18px/1 var(--serif);
   margin-bottom: 10px;
 }
 .record-label small {

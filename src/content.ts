@@ -4,64 +4,62 @@ export const wedding = {
   dateShort: "08.07.27",
   location: "Pierson, Michigan",
   hero: {
-    eyebrow: "Together since high school",
-    tagline: "A little romance. A lot of dancing.",
+    eyebrow: " ",
+    tagline: "It's about time.",
     button: "Come celebrate",
     photoCaption: "Meet us under the lights.",
     photoSignature: "With love, M & G",
   },
   celebration: {
     eyebrow: "The celebration",
-    heading: ["Good company.", "Great music."],
-    highlight: "Love on repeat.",
+    heading: [],
+    highlight: "You're invited!",
     description:
-      "Join us for a summer evening of love, dinner, and dancing under the stars. We can’t wait to celebrate with you.",
+      "Join us for a summer evening of friends, family, and music under the stars. We can’t wait to celebrate with you.",
     schedule: [
       {
         title: "The vows",
-        description: "Under the trees, surrounded by love.",
+        description: "An outdoor ceremony beneath the willow tree.",
       },
       {
-        title: "The dinner",
-        description: "Raise a glass. Settle in. Enjoy a little summer magic.",
+        title: "The gathering",
+        description: "Fresh pizza, drinks, and time together.",
       },
       {
         title: "The dancing",
-        description: "Meet us under the disco ball. Bring your best moves.",
+        description: "Music, dancing, and a summer night under the lights.",
       },
     ],
-    scheduleNote: "The full schedule is on its way.",
+    scheduleNote: "Full schedule coming soon.",
   },
   story: {
     eyebrow: "Our story",
-    heading: "From high school",
-    highlight: "to forever.",
+    heading: "How we got here",
     description:
-      "What started in high school has brought us here: planning a wedding, a life together, and one very good party.",
+      "What started in high school has brought us here: planning a wedding, a life together, and one memorable party.",
     timeline: [
       {
-        date: "The beginning",
+        date: "November 19, 2019",
         title: "High school sweethearts",
-        description:
-          "We’ve been together since our junior year of high school.",
+        description: "We started dating during our junior year of high school.",
       },
       {
         date: "August 8, 2026",
-        title: "A yes by the lake",
-        description: "We got engaged on the beach in Ludington, Michigan.",
+        title: "A yes on the beach",
+        description: "We got engaged on the shores of Lake Michigan.",
       },
       {
         date: "August 7, 2027",
-        title: "The next chapter",
-        description: "One summer evening. A new chapter. A lifetime ahead.",
+        title: "The wedding",
+        description: "The day we've all been looking forward to.",
       },
     ],
   },
   travel: {
-    eyebrow: "Make yourself at home",
-    heading: "A little trip.",
-    highlight: "A big celebration.",
-    venue: "At the family property",
+    eyebrow: "PLAN YOUR VISIT",
+    heading: "Make yourself",
+    highlight: "at home",
+    venue: "at Redinger Farm",
     description:
       "An outdoor celebration at Maggie’s family property, surrounded by the people we love.",
     mapUrl:
@@ -80,30 +78,34 @@ export const wedding = {
       {
         question: "What time should I arrive?",
         answer:
-          "We’re still finalizing the evening’s schedule. Arrival and ceremony times will be shared here closer to the wedding.",
+          "We’re still finalizing the evening’s schedule. Arrival and ceremony times will be shared closer to the wedding.",
       },
       {
-        question: "Where should I stay?",
+        question: "Where could I stay?",
         answer:
-          "Travel and lodging details are coming soon. We’ll add information here as our plans come together.",
+          "Guests are welcome to bring a tent and camp on the property overnight! If camping isn't your style, there are lodging options in the surrounding area.",
       },
       {
         question: "When can I RSVP?",
         answer:
           "RSVPs will open when invitations are sent. Your invitation will have everything you need to respond.",
       },
+      {
+        question: "Are children invited?",
+        answer:
+          "We're planning an adults-only wedding and kindly ask that you make arrangements for the little ones. We appreciate your understanding!",
+      },
     ],
   },
   rsvp: {
     eyebrow: "We saved you a dance",
-    heading: "It wouldn’t be the same",
-    highlight: "without you.",
+    heading: "See you in August!",
     description: "Formal invitation to follow.",
     note: "We’ll let you know when it’s time to RSVP.",
     status: "RSVPs opening soon",
   },
   footer: {
     message: "See you on the dance floor",
-    disclaimer: "Reception imagery is illustrative.",
+    disclaimer: "",
   },
 };
