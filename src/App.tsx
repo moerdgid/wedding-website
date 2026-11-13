@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Wildflowers from "./wildflowers";
+import PhotoGallery from "./PhotoGallery";
 import { wedding } from "./content";
 function Star({ className = "" }: { className?: string }) {
   return (
@@ -74,6 +75,9 @@ export default function App() {
           </a>
           <a onClick={closeMenu} href="#our-story">
             Our story
+          </a>
+          <a onClick={closeMenu} href="#gallery">
+            Photos
           </a>
           <a onClick={closeMenu} href="#travel">
             Travel & details
@@ -204,6 +208,7 @@ export default function App() {
             ))}
           </div>
         </section>
+        <PhotoGallery />
         <div className="checker" aria-hidden="true" />
         <section id="travel" className="travel wrap section-space">
           <div>
