@@ -11,7 +11,7 @@ database_id = "ea9aeeea-7f8d-4dc1-a9c4-ef2664b5041d"
 
 [env.production.vars]
 NODE_VERSION = "22"
-RSVP_STATUS = "open"
+RSVP_STATUS = "coming_soon"
 #open, coming_soon, closed
 
 [env.preview.vars]
