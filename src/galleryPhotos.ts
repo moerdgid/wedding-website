@@ -7,15 +7,16 @@ export const galleryPhotos = [
     caption: "",
   },
   {
-    src: "/images/fav3.jpg",
-    alt: "",
-    caption: "",
-  },
-  {
     src: "/images/engagement/engagement.gif",
     alt: "",
     caption: "",
   },
+    {
+    src: "/images/fav3.jpg",
+    alt: "",
+    caption: "",
+  },
+
   {
     src: "/images/fav4.jpg",
     alt: "",

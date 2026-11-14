@@ -1212,9 +1212,14 @@ footer small {
 
 /* Compact photo album teaser: overlapping instant-film prints */
 .gallery-section {
-  background: #eee7d8;
-  overflow: hidden;
-  padding: clamp(55px, 7vw, 92px) 0;
+  background-color: #f5f0df;
+  background-image: conic-gradient(
+    rgba(142, 145, 95, 0.09) 25%,
+    transparent 0 50%,
+    rgba(142, 145, 95, 0.09) 0 75%,
+    transparent 0
+  );
+  background-size: 120px 120px;
 }
 .gallery-teaser {
   display: grid;
@@ -1661,4 +1666,400 @@ body::after {
   opacity: 0.3;
 
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+/* 2026 editorial scrapbook refresh: a softer, imperfect counterpoint to the disco details. */
+:root {
+  --cream: #f5edda;
+  --olive: #3b421f;
+  --orange: #bd572b;
+  --pink: #dc9eaa;
+  --gold: #d2b85f;
+  --ink: #373c20;
+}
+
+/* Paper stock and a faint, sun-faded stripe rather than a flat canvas. */
+body {
+  background-color: var(--cream);
+  background-image: repeating-linear-gradient(90deg, transparent 0 70px, rgba(112, 114, 62, .035) 70px 88px);
+}
+body:before { opacity: .026; }
+
+/* The existing hero stays intact, with an editorial paper/photo treatment. */
+.hero { position: relative; isolation: isolate; }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 8% -4% 10% -4%;
+  z-index: -1;
+  background: radial-gradient(ellipse at 15% 50%, rgba(224, 207, 123, .18), transparent 57%);
+  pointer-events: none;
+}
+.hero .postcard { transform: rotate(1.4deg); filter: drop-shadow(5px 9px 0 rgba(57, 61, 28, .12)); }
+.hero .postcard img { filter: sepia(.09) saturate(.82) contrast(.97); }
+.hero-copy .eyebrow { letter-spacing: .19em; }
+
+/* Alternating gentle patterns, inspired by vintage stationery. */
+.intro {
+  position: relative;
+  isolation: isolate;
+}
+.intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2% calc(50% - 50vw);
+  background: repeating-linear-gradient(90deg, rgba(172, 169, 92, .105) 0 24px, rgba(255, 255, 250, .24) 24px 49px);
+  border-top: 1px solid rgba(96, 94, 54, .12);
+  border-bottom: 1px solid rgba(96, 94, 54, .12);
+  transform: none;
+}
+
+/* The program is still readable, but now resembles three collected paper notes. */
+.evening {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #d5d08c;
+  background-image: repeating-linear-gradient(90deg, rgba(252, 248, 219, .21) 0 29px, transparent 29px 57px);
+  color: var(--ink);
+  padding: 76px 0 65px;
+}
+.evening::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 65% 30%, rgba(255, 255, 240, .35), transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+}
+.evening-title { margin-bottom: 48px; }
+.evening-title h2 { color: #924b31; }
+.evening-title .star { color: #b65b39; }
+.evening-title .star:last-child { color: #d99c80; }
+.evening-grid { gap: 24px; align-items: stretch; }
+.evening-grid article,
+.evening-grid article:first-child,
+.evening-grid article:last-child {
+  position: relative;
+  padding: 32px 30px 38px;
+  border: 1px solid rgba(104, 88, 58, .2);
+  background: #f5e9d4;
+  box-shadow: 4px 7px 0 rgba(77, 78, 39, .12);
+  transform: rotate(-1.6deg);
+}
+.evening-grid article:nth-child(2) { background: #e9c3c6; transform: rotate(1.3deg) translateY(12px); }
+.evening-grid article:nth-child(3) { background: #efe1ae; transform: rotate(-.8deg) translateY(-5px); }
+.evening-grid article::before {
+  content: "";
+  position: absolute;
+  width: 68px;
+  height: 23px;
+  left: 50%;
+  top: -13px;
+  transform: translateX(-50%) rotate(-5deg);
+  background: rgba(255, 255, 239, .52);
+  border: 1px solid rgba(255, 255, 255, .24);
+  box-shadow: 0 1px 2px rgba(71, 62, 35, .08);
+}
+.evening-grid article:nth-child(2)::before { transform: translateX(-50%) rotate(7deg); }
+.evening h3 { color: #854a34; font-size: clamp(32px, 3.1vw, 44px); }
+.evening-grid p { color: #4d4a34; }
+.evening .number { color: #ad5d42; }
+.evening .schedule-note { color: #565a34; opacity: .9; margin-top: 56px; }
+.evening-corner-flower {
+  position: absolute;
+  right: -50px;
+  bottom: -90px;
+  width: min(26vw, 290px);
+  transform: rotate(-19deg);
+  opacity: .8;
+  pointer-events: none;
+}
+.evening-corner-flower svg { width: 100%; height: auto; }
+
+/* Story: warm scrapbook color without changing the actual story content. */
+.story { position: relative; }
+.story::before {
+  content: "";
+  position: absolute;
+  inset: 6% -4%;
+  background: radial-gradient(ellipse at 20% 20%, rgba(233, 175, 178, .17), transparent 54%);
+  z-index: -1;
+}
+.story-timeline article { border-color: rgba(111, 103, 65, .26); }
+
+/* RSVP: a subtle wood-grain frame, more vintage picture frame than rustic barn. */
+.rsvp-section {
+  background: #e8bec3;
+  background-image: radial-gradient(circle at 15% 20%, rgba(255, 244, 224, .32), transparent 40%);
+  padding: 92px 28px 80px;
+  isolation: isolate;
+}
+.rsvp-section > .wrap {
+  background: rgba(250, 239, 217, .8);
+  padding: 58px clamp(18px, 4vw, 64px) 48px;
+  max-width: 950px;
+  border: 1px solid rgba(105, 71, 40, .34);
+  box-shadow: 0 0 0 9px #986a43, 0 0 0 12px #c49a69, 0 0 0 15px #704a30, 9px 15px 25px rgba(65, 44, 31, .18);
+}
+.rsvp-frame { display: none; }
+.rsvp-section .rsvp-flowers { z-index: 1; pointer-events: none; }
+.rsvp-section h2 { color: #7b4837; }
+
+/* Polaroid imagery keeps its handmade feel, without muddying the full-screen viewer. */
+.gallery-polaroid img { filter: sepia(.06) saturate(.88); }
+.gallery-viewer { z-index: 10000; }
+.gallery-viewer img { filter: none; }
+
+/* A gentle entrance, not a constant movement or parallax effect. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on-scroll { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .85s cubic-bezier(.2,.7,.2,1); }
+  .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 760px) {
+  .hero .postcard { transform: rotate(.6deg); }
+  .evening { padding: 58px 0 50px; }
+  .evening-grid { gap: 24px; }
+  .evening-grid article,
+  .evening-grid article:first-child,
+  .evening-grid article:last-child { padding: 28px 24px 30px; transform: rotate(-.6deg) translateY(0); }
+  .evening-grid article:nth-child(2) { transform: rotate(.8deg); }
+  .evening-grid article:nth-child(3) { transform: rotate(-.5deg); }
+  .evening-corner-flower { width: 170px; right: -85px; bottom: -45px; opacity: .45; }
+  .rsvp-section { padding: 55px 24px; }
+  .rsvp-section > .wrap { padding: 45px 18px 32px; box-shadow: 0 0 0 6px #986a43, 0 0 0 9px #c49a69, 0 0 0 11px #704a30; }
+}
+
+
+/* 2026-11-14: varied stationery surfaces, pressed wildflowers, carved walnut RSVP frame. */
+body {
+  background-color: #f6efdd;
+  background-image: none;
+}
+.intro::before {
+  background: repeating-linear-gradient(90deg,
+    rgba(169,169,103,.12) 0 21px,
+    rgba(255,255,245,.20) 21px 43px);
+}
+.evening {
+  background-color: #d6cf91;
+  background-image:
+    linear-gradient(45deg, rgba(255,250,224,.24) 25%, transparent 25%, transparent 75%, rgba(255,250,224,.24) 75%),
+    linear-gradient(45deg, rgba(255,250,224,.24) 25%, transparent 25%, transparent 75%, rgba(255,250,224,.24) 75%);
+  background-size: 62px 62px;
+  background-position: 0 0, 31px 31px;
+}
+.story::before {
+  background: radial-gradient(ellipse at 16% 30%, rgba(232,177,174,.20), transparent 62%);
+}
+.travel {
+  background-color: #f6efdd;
+  background-image: none;
+}
+.rsvp-section {
+  background-color: #e8c2c2;
+  background-image: none;
+}
+.rsvp-section > .wrap {
+  position: relative;
+  background: #f5ead7;
+  border: 7px ridge #94643b;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 2px #d8ae75,
+    inset 0 0 0 6px #684026,
+    inset 0 0 0 9px #b8874e,
+    inset 0 0 0 12px #422818,
+    0 0 0 2px #53331f,
+    0 0 0 6px #ae7b48,
+    0 0 0 9px #4b2c1c,
+    9px 17px 30px rgba(48,30,17,.25);
+}
+.rsvp-section > .wrap::before {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  pointer-events: none;
+  border: 3px double #6e4529;
+  border-radius: 5px;
+  background:
+    repeating-linear-gradient(8deg, transparent 0 7px, rgba(58,29,12,.12) 8px 9px, transparent 10px 18px);
+  background-clip: border-box;
+  z-index: -1;
+}
+.rsvp-section > .wrap::after {
+  content: "❦";
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: Georgia, serif;
+  font-size: 38px;
+  line-height: 1;
+  color: #a87942;
+  text-shadow: 1px 1px #4d2d1a, -1px -1px #e7c18b;
+  pointer-events: none;
+}
+.pressed-wildflowers {
+  object-fit: contain;
+  pointer-events: none;
+}
+.postcard .postcard-flowers.pressed-wildflowers {
+  width: min(33%, 170px);
+  height: auto;
+  filter: drop-shadow(2px 4px 2px rgba(57,49,24,.18));
+}
+.evening-corner-flower img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(2px 4px 2px rgba(50,42,22,.16));
+}
+.story-flowers.pressed-wildflowers {
+  width: clamp(110px, 17vw, 210px);
+  height: auto;
+  filter: drop-shadow(2px 4px 2px rgba(50,42,22,.14));
+}
+.rsvp-flowers.pressed-wildflowers {
+  object-fit: contain;
+  filter: drop-shadow(2px 5px 2px rgba(50,42,22,.16));
+}
+@media (max-width:760px) {
+  .evening { background-size: 42px 42px; background-position: 0 0, 21px 21px; }
+  .rsvp-section > .wrap { box-shadow: inset 0 0 0 2px #d8ae75, inset 0 0 0 5px #684026, inset 0 0 0 8px #b8874e, 0 0 0 3px #ae7b48, 0 0 0 6px #4b2c1c, 4px 9px 18px rgba(48,30,17,.2); }
+}
+
+/* Antique dark walnut picture frame: actual grain texture, carved inner moulding. */
+.rsvp-section > .wrap {
+  border: 18px solid #422818;
+  border-image-source: url("/images/dark-walnut-grain.webp");
+  border-image-slice: 80;
+  border-image-width: 18px;
+  border-image-repeat: stretch;
+  background: #f5ead7;
+  box-shadow:
+    inset 0 0 0 2px #c49a61,
+    inset 0 0 0 5px #52321f,
+    inset 0 0 0 7px #c79a60,
+    0 0 0 2px #26170e,
+    0 0 0 6px #77502f,
+    0 0 0 9px #2c1a12,
+    9px 17px 30px rgba(36,19,11,.34);
+}
+.rsvp-section > .wrap::before {
+  inset: -12px;
+  border: 2px solid rgba(203,159,96,.85);
+  background: none;
+  box-shadow: inset 0 0 0 2px rgba(36,20,11,.55), 0 0 0 2px rgba(31,17,9,.65);
+}
+.rsvp-flowers-right.pressed-wildflowers {
+  transform: rotate(11deg);
+  width: clamp(145px, 17vw, 230px);
+}
+@media (max-width:760px) {
+  .rsvp-section > .wrap {
+    border-width: 12px;
+    border-image-width: 12px;
+    box-shadow: inset 0 0 0 2px #c49a61, inset 0 0 0 4px #52321f, 0 0 0 2px #26170e, 0 0 0 5px #77502f, 0 0 0 7px #2c1a12, 4px 9px 18px rgba(36,19,11,.3);
+  }
+  .rsvp-flowers-right.pressed-wildflowers { width: 106px; }
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -112px calc(50% - 50vw) -1px;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(20, 27, 13, 0.55),
+      rgba(20, 27, 13, 0.55)
+    ),
+    url("/images/background.jpg");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* Cream text against the dark willow */
+.hero-copy,
+.hero-copy .eyebrow,
+.hero-copy .date-line {
+  color: #f6efdd;
+}
+
+/* Header blends with the hero */
+.site-header {
+  position: relative;
+  z-index: 2;
+  color: #f6efdd;
+}
+
+.site-header .rsvp-link {
+  color: #542a28;
+}
+
+/* Remove only the checkerboard after the hero */
+.hero + .checker {
+  display: none;
+}
+.mirrorball {
+  position: absolute;
+  width: 130px;
+  height: 200px;
+  top: -115px;
+  left: -70px;
+  overflow: visible;
+}
+
+.disco-ball-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(2px 4px 5px rgba(0, 0, 0, 0.2));
+}
+
+/* Center Polaroid sits on top of the others */
+.gallery-polaroid-1 {
+  z-index: 1;
+}
+
+.gallery-polaroid-2 {
+  z-index: 3;
+}
+
+.gallery-polaroid-3 {
+  z-index: 2;
+}
+
+/* Softer, warmer checkerboard */
+.evening {
+  background-color: #b7bea1;
+  background-image: conic-gradient(
+    #aab395 25%,
+    transparent 0 50%,
+    #aab395 0 75%,
+    transparent 0
+  );
+  background-size: 80px 80px;
+  color: #373c20;
+}
+
+.hero .button.primary {
+  background: #d99b91 !important;
+  color: #373c20 !important;
+  border-color: #b87570 !important;
+}
+
+.hero .button.primary:hover {
+  background: #e8b3a8 !important;
 }

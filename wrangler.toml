@@ -15,7 +15,8 @@ RSVP_STATUS = ""
 
 [env.preview.vars]
 NODE_VERSION = "22"
-RSVP_STATUS = "coming_soon"
+RSVP_STATUS = "open" 
+#open, coming_soon, closed
 
 [[env.preview.d1_databases]]
 binding = "DB"

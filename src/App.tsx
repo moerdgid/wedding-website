@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import Wildflowers from "./wildflowers";
 import PhotoGallery from "./PhotoGallery";
 import RSVPForm from "./RSVPForm";
 
@@ -140,8 +139,11 @@ function Star({ className = "" }: { className?: string }) {
 function Mirrorball() {
   return (
     <div className="mirrorball" aria-hidden="true">
-      <div className="ball-thread" />
-      <div className="ball" />
+      <img
+        src="/images/disco-ball.png"
+        alt=""
+        className="disco-ball-image"
+      />
       <Star className="ball-star" />
     </div>
   );
@@ -179,6 +181,22 @@ export default function App() {
     return () => {
       active = false;
     };
+  }, []);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const items = document.querySelectorAll<HTMLElement>(".reveal-on-scroll");
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -25px 0px" });
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
   }, []);
 
   const rsvpCopy =
@@ -260,7 +278,7 @@ export default function App() {
       </header>
 
       <main id="main">
-        <section className="hero wrap" aria-labelledby="hero-title">
+        <section className="hero wrap reveal-on-scroll" aria-labelledby="hero-title">
           <div className="hero-copy">
             <Mirrorball />
             <p className="eyebrow">{wedding.hero.eyebrow}</p>
@@ -300,7 +318,7 @@ export default function App() {
               </div>
             </div>
 
-            <Wildflowers className="postcard-flowers" />
+            <img className="postcard-flowers pressed-wildflowers" src="/images/pressed-wildflowers.webp" alt="" aria-hidden="true" />
 
             <figcaption>
               {wedding.hero.photoCaption}{" "}
@@ -311,7 +329,7 @@ export default function App() {
 
         <div className="checker" aria-hidden="true" />
 
-        <section id="celebration" className="intro wrap section-space">
+        <section id="celebration" className="intro wrap section-space reveal-on-scroll">
           <div className="record-art" aria-hidden="true">
             <div className="record">
               <div className="record-label">
@@ -355,6 +373,7 @@ export default function App() {
         </section>
 
         <section className="evening" aria-labelledby="evening-heading">
+          <span className="evening-corner-flower" aria-hidden="true"><img src="/images/pressed-wildflowers.webp" alt="" /></span>
           <div className="wrap">
             <div className="evening-title">
               <Star />
@@ -362,7 +381,7 @@ export default function App() {
               <Star />
             </div>
 
-            <div className="evening-grid">
+            <div className="evening-grid reveal-on-scroll">
               {wedding.celebration.schedule.map((event, index) => (
                 <article key={event.title}>
                   <span
@@ -380,12 +399,12 @@ export default function App() {
           </div>
         </section>
 
-        <section id="our-story" className="story wrap section-space">
+        <section id="our-story" className="story wrap section-space reveal-on-scroll">
           <div className="story-heading">
             <p className="eyebrow">{wedding.story.eyebrow}</p>
             <h2>{wedding.story.heading}</h2>
             <p>{wedding.story.description}</p>
-            <Wildflowers className="story-flowers" />
+            <img className="story-flowers pressed-wildflowers" src="/images/pressed-wildflowers-blue.webp" alt="" aria-hidden="true" />
           </div>
 
           <div className="story-timeline">
@@ -408,7 +427,7 @@ export default function App() {
 
         <div className="checker" aria-hidden="true" />
 
-        <section id="travel" className="travel wrap section-space">
+        <section id="travel" className="travel wrap section-space reveal-on-scroll">
           <div>
             <p className="eyebrow">{wedding.travel.eyebrow}</p>
 
@@ -451,8 +470,9 @@ export default function App() {
         </section>
 
         <section id="rsvp" className="rsvp-section">
-          <Wildflowers className="rsvp-flowers rsvp-flowers-left" />
-          <Wildflowers className="rsvp-flowers rsvp-flowers-right" />
+          <div className="rsvp-frame" aria-hidden="true" />
+          <img className="rsvp-flowers rsvp-flowers-left pressed-wildflowers" src="/images/pressed-wildflowers.webp" alt="" aria-hidden="true" />
+          <img className="rsvp-flowers rsvp-flowers-right pressed-wildflowers" src="/images/pressed-wildflowers-blue.webp" alt="" aria-hidden="true" />
 
           <div className="wrap">
             <Star className="rsvp-star" />
