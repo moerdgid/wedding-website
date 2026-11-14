@@ -20,7 +20,7 @@ const wedding = {
     heading: [],
     highlight: "You're invited!",
     description:
-      "Join us for a summer evening of friends, family, and music under the stars. We can’t wait to celebrate with you.",
+      "	Kindly join us for an evening full of love, music, and dancing. We are so excited to kickstart our forever with you!",
     schedule: [
       {
         title: "The vows",
@@ -326,9 +326,9 @@ export default function App() {
             </div>
 
             <span className="record-note">
-              Come rain
+              
               <br />
-              or come shine
+              Kickstart My Heart
             </span>
 
             <Star className="record-star" />
