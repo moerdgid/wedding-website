@@ -2062,3 +2062,6 @@ body {
 .hero .button.primary:hover {
   background: #e8b3a8 !important;
 }
+.rsvp-section {
+  background: #f5ead7;
+}
