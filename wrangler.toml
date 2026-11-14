@@ -21,3 +21,8 @@ RSVP_STATUS = "open"
 binding = "DB"
 database_name = "wedding-rsvp"
 database_id = "ea9aeeea-7f8d-4dc1-a9c4-ef2664b5041d"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "wedding-rsvp"
+database_id = "ea9aeeea-7f8d-4dc1-a9c4-ef2664b5041d"
