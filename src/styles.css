@@ -1858,8 +1858,7 @@ body {
   background-image: none;
 }
 .rsvp-section {
-  background-color: #e8c2c2;
-  background-image: none;
+  background: #f6efdd;
 }
 .rsvp-section > .wrap {
   position: relative;
