@@ -286,7 +286,7 @@ export default function App() {
 
           <figure className="postcard">
             <img
-              src="/images/beachshot.jpg"
+              src="/images/fav1.jpg"
               alt="A picture of Maggie and Gideon, shortly after she said yes."
               fetchPriority="high"
             />
