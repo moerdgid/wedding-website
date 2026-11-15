@@ -19,7 +19,7 @@ const wedding = {
     heading: [],
     highlight: "You're invited!",
     description:
-      "	Kindly join us for an evening full of love, music, and dancing. We are so excited to kickstart our forever with you!",
+      "Kindly join us for an evening full of love, music, and dancing. We are so excited to kickstart our forever with you!",
     schedule: [
       {
         title: "The vows",
@@ -34,7 +34,6 @@ const wedding = {
         description: "Music, dancing, and a summer night under the lights.",
       },
     ],
-    scheduleNote: "Full schedule coming soon.",
   },
   story: {
     eyebrow: "Our story",
@@ -102,7 +101,7 @@ const wedding = {
     ],
   },
   rsvp: {
-    eyebrow: "We saved you a dance",
+    eyebrow: "We'll save you a dance",
     heading: "See you in August!",
     comingSoon: {
       description: "Formal invitation to follow.",
@@ -395,7 +394,6 @@ export default function App() {
               ))}
             </div>
 
-            <p className="schedule-note">{wedding.celebration.scheduleNote}</p>
           </div>
         </section>
 
