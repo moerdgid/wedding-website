@@ -2,7 +2,7 @@
 // Example: src: "/images/engagement/photo-01.jpg"
 export const galleryPhotos = [
   {
-    src: "/images/fav2.jpg",
+    src: "/images/fav2.webp",
     alt: "",
     caption: "",
   },
@@ -12,73 +12,73 @@ export const galleryPhotos = [
     caption: "",
   },
     {
-    src: "/images/fav3.jpg",
+    src: "/images/fav3.webp",
     alt: "",
     caption: "",
   },
 
   {
-    src: "/images/fav4.jpg",
+    src: "/images/fav4.webp",
     alt: "",
     caption: "",
   },
   {
-    src: "/images/fav6.jpg",
+    src: "/images/fav6.webp",
     alt: "",
     caption: "",
   },
   {
-    src: "/images/fav7.jpg",
+    src: "/images/fav7.webp",
     alt: "",
     caption: "",
   },
   {
-    src: "/images/fav8.jpg",
+    src: "/images/fav8.webp",
     alt: "",
     caption: "",
   },
   {
-    src: "/images/fav9.jpg",
+    src: "/images/fav9.webp",
     alt: "",
     caption: "",
   },
   {
-    src: "/images/fav10.jpg",
+    src: "/images/fav10.webp",
     alt: "",
     caption: "",
   },
   {
-    src: "/images/fav13.jpg",
+    src: "/images/fav13.webp",
     alt: "",
     caption: "",
   },
   {
-    src: "/images/fav1.jpg",
+    src: "/images/fav1.webp",
     alt: "",
     caption: "",
   },
   {
-    src: "/images/fav5.jpg",
+    src: "/images/fav5.webp",
     alt: "",
     caption: "",
   },
   {
-    src: "/images/fav11.jpg",
+    src: "/images/fav11.webp",
     alt: "",
     caption: "",
   },
   {
-    src: "/images/fav12.jpg",
+    src: "/images/fav12.webp",
     alt: "",
     caption: "",
   },
   {
-    src: "/images/fav14.jpg",
+    src: "/images/fav14.webp",
     alt: "",
     caption: "",
   },
   {
-    src: "/images/fav15.jpg",
+    src: "/images/fav15.webp",
     alt: "",
     caption: "",
   },

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import PhotoGallery from "./PhotoGallery";
 import RSVPForm from "./RSVPForm";
+import Storybook from "./Storybook";
 
 const wedding = {
   names: { bride: "Maggie", groom: "Gideon" },
@@ -45,16 +46,51 @@ const wedding = {
         date: "November 19, 2019",
         title: "High school sweethearts",
         description: "We started dating during our junior year of high school.",
+        photo: "/images/scrapbook/firstdating.webp",
+        objectPosition: "center 60%",
+
+      },
+      {
+        date: "Fall, 2020",
+        title: "One last note",
+        description: "We wrapped up our final year of marching band together.",
+        photo: "/images/scrapbook/marchingband.webp",
+        objectPosition: "center 40%",
+      },
+      {
+        date: "Spring, 2021",
+        title: "Onto the next chapter",
+        description: "We graduated Rockford High School together.",
+        photo: "/images/scrapbook/hsgrad.webp",
+        objectPosition: "center 25%",
+      },
+      {
+        date: "Fall 2023",
+        title: "Classmates again",
+        description: "We attended Grand Valley State University together.",
+        photo: "/images/scrapbook/gvsutogether.webp",
+        objectPosition: "center 30%",
+      },
+      {
+        date: "Spring, 2025",
+        title: "B.A. Psychology",
+        description: "Maggie Graduated GVSU",
+        photo: "/images/scrapbook/maggiegrad.webp",
+        objectPosition: "center 20%",
       },
       {
         date: "August 8, 2026",
         title: "A yes on the beach",
         description: "We got engaged on the shores of Lake Michigan.",
+        photo: "/images/engagement/proposal6.webp",
+        objectPosition: "center 75%",
       },
       {
         date: "August 7, 2027",
         title: "The wedding",
         description: "The day we've all been looking forward to.",
+        photo: "/images/fav15.webp",
+        objectPosition: "center 0%",
       },
     ],
   },
@@ -139,7 +175,7 @@ function Mirrorball() {
   return (
     <div className="mirrorball" aria-hidden="true">
       <img
-        src="/images/disco-ball.png"
+        src="/images/disco-ball.webp"
         alt=""
         className="disco-ball-image"
       />
@@ -303,7 +339,7 @@ export default function App() {
 
           <figure className="postcard">
             <img
-              src="/images/fav1.jpg"
+              src="/images/fav1.webp"
               alt="A picture of Maggie and Gideon, shortly after she said yes."
               fetchPriority="high"
             />
@@ -397,29 +433,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="our-story" className="story wrap section-space reveal-on-scroll">
-          <div className="story-heading">
-            <p className="eyebrow">{wedding.story.eyebrow}</p>
-            <h2>{wedding.story.heading}</h2>
-            <p>{wedding.story.description}</p>
-            <img className="story-flowers pressed-wildflowers" src="/images/pressed-wildflowers-blue.webp" alt="" aria-hidden="true" />
-          </div>
-
-          <div className="story-timeline">
-            {wedding.story.timeline.map((event, index) => (
-              <article key={event.title}>
-                <span
-                  className={`story-dot ${
-                    ["orange", "rose", "yellow"][index % 3]
-                  }`}
-                />
-                <p className="eyebrow">{event.date}</p>
-                <h3>{event.title}</h3>
-                <p>{event.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
+        <Storybook events={wedding.story.timeline} />
 
         <PhotoGallery />
 

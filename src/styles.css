@@ -1982,7 +1982,7 @@ body {
       rgba(20, 27, 13, 0.55),
       rgba(20, 27, 13, 0.55)
     ),
-    url("/images/background.jpg");
+    url("/images/background.webp");
 
   background-size: cover;
   background-position: center;
