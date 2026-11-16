@@ -4,6 +4,7 @@ import { galleryPhotos } from "./galleryPhotos";
 export default function PhotoGallery() {
   const [active, setActive] = useState<number | null>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
+  const preloaded = useRef<Map<string, HTMLImageElement>>(new Map());
   const previousFocus = useRef<HTMLElement | null>(null);
   const open = (index: number) => {
     previousFocus.current = document.activeElement as HTMLElement;
@@ -52,6 +53,18 @@ export default function PhotoGallery() {
     };
   }, [active]);
 
+  useEffect(() => {
+    if (active === null) return;
+    for (const offset of [-1, 1, 2]) {
+      const photo = galleryPhotos[(active + offset + galleryPhotos.length) % galleryPhotos.length];
+      if (preloaded.current.has(photo.src)) continue;
+      const img = new Image();
+      img.src = photo.src;
+      preloaded.current.set(photo.src, img);
+      void img.decode?.().catch(() => {});
+    }
+  }, [active]);
+
   return (
     <section
       className="gallery-section"
@@ -88,7 +101,7 @@ export default function PhotoGallery() {
               aria-label={`Open photo album at photo ${index + 1}: ${photo.alt}`}
             >
               <span className="gallery-polaroid-image">
-                <img src={photo.src} alt={photo.alt} loading="lazy" />
+                <img src={"thumbnail" in photo ? photo.thumbnail : photo.src} alt={photo.alt} loading="lazy" decoding="async" />
               </span>
               <span className="gallery-polaroid-caption">{photo.caption}</span>
             </button>
@@ -139,6 +152,7 @@ export default function PhotoGallery() {
               <img
                 src={galleryPhotos[active].src}
                 alt={galleryPhotos[active].alt}
+                decoding="async"
               />
               <figcaption>{galleryPhotos[active].caption}</figcaption>
             </figure>

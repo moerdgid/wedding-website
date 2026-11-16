@@ -65,7 +65,7 @@ const wedding = {
         objectPosition: "center 25%",
       },
       {
-        date: "Fall 2023",
+        date: "Fall, 2023",
         title: "Classmates again",
         description: "We attended Grand Valley State University together.",
         photo: "/images/scrapbook/gvsutogether.webp",
@@ -77,6 +77,13 @@ const wedding = {
         description: "Maggie Graduated GVSU",
         photo: "/images/scrapbook/maggiegrad.webp",
         objectPosition: "center 20%",
+      },
+      {
+        date: "Spring, 2026",
+        title: "B.S. Computer Science",
+        description: "Gideon Graduated GVSU",
+        photo: "/images/scrapbook/gidgrad.webp",
+        objectPosition: "center 30%",
       },
       {
         date: "August 8, 2026",

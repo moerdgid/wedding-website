@@ -10,11 +10,9 @@ type StoryEvent = {
 };
 
 export default function Storybook({ events }: { events: StoryEvent[] }) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [progress, setProgress] = useState(0);
-  const snapLock = useRef(false);
-  const snapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [page, setPage] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const touchStart = useRef<number | null>(null);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -24,87 +22,16 @@ export default function Storybook({ events }: { events: StoryEvent[] }) {
     return () => preference.removeEventListener("change", updatePreference);
   }, []);
 
-  useEffect(() => {
-    if (reduceMotion) return;
-    let frame = 0;
-    const update = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const section = sectionRef.current;
-        if (!section) return;
-        const rect = section.getBoundingClientRect();
-        const available = Math.max(1, rect.height - window.innerHeight);
-        setProgress(Math.max(0, Math.min(1, -rect.top / available)));
-      });
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, [reduceMotion]);
-
-  // One deliberate wheel gesture advances one complete page, with a short
-  // transition lock to avoid skipping chapters on trackpads.
-  useEffect(() => {
-    if (reduceMotion || events.length === 0) return;
-    const onWheel = (event: WheelEvent) => {
-      const section = sectionRef.current;
-      if (!section || event.ctrlKey) return;
-      const rect = section.getBoundingClientRect();
-      const active = rect.top <= 5 && rect.bottom >= window.innerHeight - 5;
-      if (!active) return;
-      const range = Math.max(1, section.offsetHeight - window.innerHeight);
-      const currentStep = Math.round((-rect.top / range) * events.length);
-      const direction = Math.sign(event.deltaY);
-      if (!direction) return;
-      // At the ends, let the visitor continue scrolling to the rest of the site.
-      if (
-        (currentStep === 0 && direction < 0) ||
-        (currentStep === events.length && direction > 0)
-      )
-        return;
-      event.preventDefault();
-      if (snapLock.current) return;
-      snapLock.current = true;
-      const nextStep = Math.max(
-        0,
-        Math.min(events.length, currentStep + direction),
-      );
-      const sectionTop = window.scrollY + rect.top;
-      window.scrollTo({
-        top: sectionTop + (range * nextStep) / events.length,
-        behavior: "smooth",
-      });
-      if (snapTimer.current) clearTimeout(snapTimer.current);
-      snapTimer.current = setTimeout(() => {
-        snapLock.current = false;
-      }, 680);
-    };
-    window.addEventListener("wheel", onWheel, { passive: false });
-    return () => {
-      window.removeEventListener("wheel", onWheel);
-      if (snapTimer.current) clearTimeout(snapTimer.current);
-    };
-  }, [reduceMotion, events.length]);
-
-  // Each milestone occupies one scroll interval. The next sheet turns around the book spine.
-  const turn = (index: number) =>
-    Math.max(0, Math.min(1, progress * events.length - index));
-  const current = Math.min(
-    events.length - 1,
-    Math.floor(progress * events.length),
-  );
+  const goToPage = (direction: number) =>
+    setPage((current) => Math.max(0, Math.min(events.length - 1, current + direction)));
+  const current = page;
+  const turn = (index: number) => index < page ? 1 : 0;
+  const progress = events.length > 1 ? page / (events.length - 1) : 0;
 
   return (
     <section
       id="our-story"
-      ref={sectionRef}
       className={`storybook-section ${reduceMotion ? "storybook-reduced" : ""}`}
-      style={{ "--story-steps": events.length } as React.CSSProperties}
       aria-label="Our story scrapbook"
     >
       <div className="storybook-sticky">
@@ -121,6 +48,18 @@ export default function Storybook({ events }: { events: StoryEvent[] }) {
           <div
             className="storybook-book"
             aria-label="Our relationship milestones"
+            tabIndex={0}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowRight") { event.preventDefault(); goToPage(1); }
+              if (event.key === "ArrowLeft") { event.preventDefault(); goToPage(-1); }
+            }}
+            onTouchStart={(event) => { touchStart.current = event.touches[0]?.clientX ?? null; }}
+            onTouchEnd={(event) => {
+              if (touchStart.current === null) return;
+              const delta = (event.changedTouches[0]?.clientX ?? touchStart.current) - touchStart.current;
+              if (Math.abs(delta) > 55) goToPage(delta < 0 ? 1 : -1);
+              touchStart.current = null;
+            }}
           >
             <div className="storybook-cover" aria-hidden="true" />
             <div className="storybook-binding" aria-hidden="true" />
@@ -163,9 +102,7 @@ export default function Storybook({ events }: { events: StoryEvent[] }) {
                     transform: `rotateY(${angle}deg)`,
                     zIndex: amount >= 0.999 ? index + 1 : events.length - index,
                   }}
-                  aria-hidden={
-                    !reduceMotion && (index !== current || amount > 0.85)
-                  }
+                  aria-hidden={index !== current}
                 >
                   <div className="storybook-page-front">
                     <span className="storybook-page-sticker" aria-hidden="true">
@@ -203,6 +140,22 @@ export default function Storybook({ events }: { events: StoryEvent[] }) {
             })}
             <div className="storybook-spine" aria-hidden="true" />
           </div>
+          <button
+            className="storybook-turn-tab storybook-turn-prev"
+            type="button"
+            onClick={() => goToPage(-1)}
+            disabled={page === 0}
+            aria-label="Turn to previous chapter"
+            title="Previous chapter"
+          ><span aria-hidden="true">‹</span></button>
+          <button
+            className="storybook-turn-tab storybook-turn-next"
+            type="button"
+            onClick={() => goToPage(1)}
+            disabled={page === events.length - 1}
+            aria-label="Turn to next chapter"
+            title="Next chapter"
+          ><span aria-hidden="true">›</span></button>
         </div>
         <div
           className="storybook-progress"
@@ -212,12 +165,7 @@ export default function Storybook({ events }: { events: StoryEvent[] }) {
             {String(current + 1).padStart(2, "0")} /{" "}
             {String(events.length).padStart(2, "0")}
           </span>
-          <div className="storybook-track">
-            <div style={{ width: `${progress * 100}%` }} />
-          </div>
-          <a className="storybook-skip" href="#gallery">
-            Skip the story ↓
-          </a>
+          <div className="storybook-track"><div style={{ width: `${progress * 100}%` }} /></div>
         </div>
       </div>
     </section>
