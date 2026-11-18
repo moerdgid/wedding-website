@@ -10,9 +10,9 @@ const wedding = {
   location: "Pierson, Michigan",
   hero: {
     eyebrow: " ",
-    tagline: "It's about time.",
+    tagline: "The best is yet to come.",
     button: "Come celebrate",
-    photoCaption: "Meet us under the lights.",
+    photoCaption: "A night to remember.",
     photoSignature: "With love, M & G",
   },
   celebration: {
@@ -20,7 +20,7 @@ const wedding = {
     heading: [],
     highlight: "You're invited!",
     description:
-      "Kindly join us for an evening full of love, music, and dancing. We are so excited to kickstart our forever with you!",
+      "Kindly join us for an evening full of love, music, and dancing. We can't wait to celebrate with you!",
     schedule: [
       {
         title: "The vows",
@@ -395,7 +395,7 @@ export default function App() {
             <span className="record-note">
               
               <br />
-              Kickstart My Heart
+            Our favorite tunes...
             </span>
 
             <Star className="record-star" />
