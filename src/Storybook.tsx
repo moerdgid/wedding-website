@@ -66,7 +66,7 @@ export default function Storybook({ events }: { events: StoryEvent[] }) {
             <span className="storybook-cover-stamp" aria-hidden="true">
               OUR LITTLE
               <br />
-              LOVE STORY <b>✳</b>
+              LOVE STORY <b className="storybook-glimmer" />
             </span>
             <div className="storybook-left-page">
               <span className="storybook-imprint">
@@ -84,7 +84,7 @@ export default function Storybook({ events }: { events: StoryEvent[] }) {
                 className="storybook-pressed"
               />
               <span className="storybook-left-decal" aria-hidden="true">
-                ✦ &nbsp; ♡ &nbsp; ✳
+                <i className="storybook-glimmer" /> <span className="storybook-outline-heart">♡</span> <i className="storybook-glimmer" />
               </span>
               <span className="storybook-left-footer">
                 EST. 2019 · MICHIGAN
@@ -106,7 +106,7 @@ export default function Storybook({ events }: { events: StoryEvent[] }) {
                 >
                   <div className="storybook-page-front">
                     <span className="storybook-page-sticker" aria-hidden="true">
-                      {["✿", "✳", "♡", "✦"][index % 4]}
+                      <i className="storybook-glimmer" />
                     </span>
                     <span className="storybook-page-number">
                       CHAPTER {String(index + 1).padStart(2, "0")}
@@ -129,16 +129,38 @@ export default function Storybook({ events }: { events: StoryEvent[] }) {
                     <p className="storybook-date">{event.date}</p>
                     <h3>{event.title}</h3>
                     <p className="storybook-description">{event.description}</p>
-                    <span className="storybook-page-corner">✳</span>
+                    <span className="storybook-page-corner"><i className="storybook-glimmer" /></span>
                   </div>
                   <div className="storybook-page-back" aria-hidden="true">
                     <span className="storybook-back-mark">M &amp; G</span>
-                    <span className="storybook-back-star">✳</span>
+                    <span className="storybook-back-star"><i className="storybook-glimmer" /></span>
                   </div>
                 </article>
               );
             })}
             <div className="storybook-spine" aria-hidden="true" />
+          </div>
+          <div className="storybook-mobile-book" aria-label="Our story, one chapter at a time">
+            <div className="storybook-mobile-page" key={page}>
+              <div className="storybook-mobile-topline">
+                <span>CHAPTER {String(page + 1).padStart(2, "0")}</span>
+                <i className="storybook-glimmer" aria-hidden="true" />
+              </div>
+              <div className="storybook-mobile-polaroid">
+                <img
+                  src={events[page]?.photo || "/images/fav1.jpg"}
+                  alt={events[page]?.title || "Our story"}
+                  style={{ objectPosition: events[page]?.objectPosition ?? "center center" }}
+                />
+                <span>M &amp; G · {events[page]?.date.split(", ").at(-1)}</span>
+              </div>
+              <div className="storybook-mobile-caption">
+                <p className="storybook-date">{events[page]?.date}</p>
+                <h3>{events[page]?.title}</h3>
+                <p className="storybook-description">{events[page]?.description}</p>
+              </div>
+              <img className="storybook-mobile-flower" src="/images/pressed-wildflowers-blue.webp" alt="" />
+            </div>
           </div>
           <button
             className="storybook-turn-tab storybook-turn-prev"
