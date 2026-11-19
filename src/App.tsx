@@ -379,27 +379,25 @@ export default function App() {
         <div className="checker" aria-hidden="true" />
 
         <section id="celebration" className="intro wrap section-space reveal-on-scroll">
-          <div className="record-art" aria-hidden="true">
+          <a className="record-art record-playlist-link"
+            href="https://open.spotify.com/playlist/4QZaTBvMGhKPL7mBlbZXHr?si=WkKw8HiiS7-ap-Jw8ptnTw"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Listen to Maggie and Gideon's favorite songs on Spotify"
+            title="Listen to our favorite songs"
+          >
             <div className="record">
               <div className="record-label">
                 <span>EST. 2019</span>
                 <Star />
-                <b>
-                  Maggie & Gideon
-                  <br />
-                </b>
+                <b>Maggie &amp; Gideon</b>
                 <small>SIDE A • 08.07.27</small>
               </div>
             </div>
-
-            <span className="record-note">
-              
-              <br />
-            Our favorite tunes...
-            </span>
-
+            <span className="record-note">Our favorite tunes...</span>
+            <span className="record-discovery" aria-hidden="true">Give it a spin ↗</span>
             <Star className="record-star" />
-          </div>
+          </a>
 
           <div className="intro-copy">
             <p className="eyebrow">
