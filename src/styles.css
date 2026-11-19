@@ -2074,3 +2074,14 @@ body {
 .record-playlist-link:hover .record-discovery, .record-playlist-link:focus-visible .record-discovery { opacity: 1; transform: translateY(-3px); }
 @media(max-width:600px) { .record-discovery {font-size:11px;right:57px;bottom:21px;} }
 @media(prefers-reduced-motion:reduce) { .record-playlist-link .record, .record-discovery {transition:none;} }
+
+/* Mobile playlist sleeve: keep its hint below the title, never overlapping. */
+.record-discovery svg { display:inline-block; width:12px; height:12px; vertical-align:-1px; margin-left:2px; }
+@media (max-width:600px) {
+ #celebration.intro { gap:22px; }
+ #celebration .record-art { width:min(85%,350px); margin:0 auto 8px; padding-bottom:68px; }
+ #celebration .record-note { left:18px; bottom:34px; font-size:clamp(16px,4.4vw,20px); }
+ #celebration .record-discovery { left:19px; right:auto; bottom:14px; font-size:12px; opacity:.8; }
+ #celebration .record-star { right:17px; bottom:17px; width:29px; height:29px; }
+ #celebration .intro-date { margin-bottom:0; }
+}

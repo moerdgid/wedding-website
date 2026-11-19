@@ -395,7 +395,7 @@ export default function App() {
               </div>
             </div>
             <span className="record-note">Our favorite tunes...</span>
-            <span className="record-discovery" aria-hidden="true">Give it a spin ↗</span>
+            <span className="record-discovery" aria-hidden="true">Give it a spin <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
             <Star className="record-star" />
           </a>
 
