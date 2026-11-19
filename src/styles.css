@@ -2102,3 +2102,16 @@ body {
     max-width: 94%;
   }
 }
+
+/* Keep the hanging disco ball visible on narrow screens.
+   Overrides the later desktop .mirrorball positioning above. */
+@media (max-width: 760px) {
+  .hero .mirrorball {
+    left: 0;
+    top: -90px;
+    width: 78px;
+    height: 120px;
+    transform: none;
+    transform-origin: top left;
+  }
+}
