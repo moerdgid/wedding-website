@@ -2085,3 +2085,20 @@ body {
  #celebration .record-star { right:17px; bottom:17px; width:29px; height:29px; }
  #celebration .intro-date { margin-bottom:0; }
 }
+
+/* Mobile header contrast and vinyl label legibility */
+@media (max-width: 760px) {
+  .site-header .menu-toggle {
+    color: var(--cream);
+    border-color: rgba(255, 250, 235, 0.65);
+  }
+  .site-header .nav.open a {
+    color: var(--olive);
+  }
+  .record-label small {
+    font-size: 5px;
+    letter-spacing: 0.15px;
+    white-space: nowrap;
+    max-width: 94%;
+  }
+}
