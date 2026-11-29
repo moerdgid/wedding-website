@@ -100,6 +100,13 @@ const wedding = {
         objectPosition: "center 75%",
       },
       {
+        date: "Winter, 2026",
+        title: "Master of Occupational Therapy",
+        description: "Maggie earned her Master's of Occupational Science and Therapy from Grand Valley.",
+        photo: "/images/maggieMSOT.webp",
+        objectPosition: "center 37%",
+      },
+      {
         date: "August 7, 2027",
         title: "The wedding",
         description: "And now, we get to celebrate the next chapter with you.",
@@ -112,7 +119,7 @@ const wedding = {
     eyebrow: "PLAN YOUR VISIT",
     heading: "Make yourself",
     highlight: "at home",
-    venue: "at Redinger Farm",
+    venue: "at Redinger Farms",
     description:
       "An outdoor celebration at Maggie’s family property, surrounded by the people we love.",
     mapUrl:
@@ -126,7 +133,7 @@ const wedding = {
       {
         question: "Will we be outside?",
         answer:
-          "Yes! We’re planning an outdoor ceremony and a tented reception, with dancing under the stars. Keep the lawn in mind when picking your shoes.",
+          "Yes! We’re planning an outdoor ceremony and a tented reception, with dancing under the stars. Since we’ll be celebrating on the grass, we recommend choosing shoes that are comfortable for walking on the lawn.",
       },
       {
         question: "What time should I arrive?",
@@ -320,6 +327,9 @@ export default function App() {
           <a onClick={closeMenu} href="#travel">
             Travel & details
           </a>
+          <a onClick={closeMenu} href="#registry">
+            Registry
+          </a>
           <a onClick={closeMenu} className="rsvp-link" href="#rsvp">
             RSVP <span>↗</span>
           </a>
@@ -491,6 +501,15 @@ export default function App() {
               </details>
             ))}
           </div>
+        </section>
+
+        <section id="registry" className="registry-section reveal-on-scroll" aria-labelledby="registry-heading">
+          <p className="eyebrow">A little note on gifts</p>
+          <h2 id="registry-heading">Your presence is <em>our present.</em></h2>
+          <p>Celebrating with you is what matters most to us. For those who have asked, we’ve put together a registry.</p>
+          <a className="registry-link" href="https://www.myregistry.com/wedding-registry/gideon-moerdyk-and-maggie-redinger-grand-rapids-michigan/5799891" target="_blank" rel="noopener noreferrer">
+            View our registry <span aria-hidden="true">↗</span>
+          </a>
         </section>
 
         <section id="rsvp" className="rsvp-section">
