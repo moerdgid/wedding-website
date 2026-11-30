@@ -155,7 +155,7 @@
 /* Click-to-turn storybook: regular document scrolling, no pinned section. */
 .storybook-section { height:auto !important; min-height:0; }
 .storybook-sticky { position:relative !important; top:auto !important; height:auto !important; min-height:0 !important; padding-top:48px; padding-bottom:45px; overflow:hidden; }
-.storybook-sheet { transition:transform 650ms cubic-bezier(.2,.75,.18,1); }
+.storybook-ready .storybook-sheet { transition:transform 950ms ease-in-out; }
 .storybook-progress { width:min(520px,90vw); justify-content:center; }
 .storybook-page-button { appearance:none; background:transparent; border:1px solid #a98166; border-radius:3px; padding:8px 13px; color:#65432e; font:inherit; letter-spacing:.06em; cursor:pointer; white-space:nowrap; }
 .storybook-page-button:hover:not(:disabled) { background:#e8d7bb; }
@@ -253,3 +253,6 @@
 }
 @keyframes storybook-mobile-enter { from { opacity:.6; transform:translateX(8px); } to { opacity:1; transform:translateX(0); } }
 @media (prefers-reduced-motion:reduce) { .storybook-mobile-page { animation:none; } }
+
+/* Page turns remain animated even when decorative motion is reduced. */
+.storybook-ready .storybook-sheet { transition: transform 950ms ease-in-out !important; }

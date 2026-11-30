@@ -442,6 +442,11 @@ export default function App() {
 
             <p>{wedding.celebration.description}</p>
 
+            <div className="celebration-countdown" aria-live="off">
+              <span className="celebration-countdown-number">{days === null ? "· · ·" : days}</span>
+              <span className="celebration-countdown-label">{days === 0 ? "Today is the day" : "days until we celebrate"}</span>
+            </div>
+
             <div className="intro-date">
               <span>{`Saturday, ${wedding.date}`}</span>
               <a href="/maggie-and-gideon.ics" download>

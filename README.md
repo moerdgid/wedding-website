@@ -1,118 +1,30 @@
 # Maggie & Gideon
 
-A custom wedding website for my wedding on August 7, 2027, in Pierson, Michigan.
+Our wedding website for August 7, 2027. Built it to feel a little like a 70s record sleeve mixed with an old scrapbook. Lots of custom CSS, a few interactive bits, and probably more disco balls than a normal website needs.
 
-Built with React, TypeScript, and Vite, and hosted on Cloudflare Pages.
+Built with React, TypeScript, and Vite. Hosted on Cloudflare Pages.
 
-## About
+The site has our story, engagement photos, wedding details, a Spotify playlist, and a save-the-date postcard you can flip over. There's also an RSVP flow using Cloudflare Pages Functions and D1, but it's staying closed until the guest side is ready.
 
-A wedding website inspired by vintage design, 1970s music culture, and modern editorial layouts.
+## Running it
 
-The site includes:
-
-- Wedding information and event schedule
-- Our story and relationship timeline
-- Travel details and frequently asked questions
-- RSVP information
-- Calendar download
-- Responsive layouts for desktop and mobile
-
-The website is currently a static application. RSVP functionality is planned but not yet implemented.
-
-## Tech Stack
-
-- **React**: User interface
-- **TypeScript**: Application development
-- **Vite**: Development server and build tooling
-- **CSS**: Custom styling, layouts, and animations
-- **Cloudflare Pages**: Hosting and automatic deployment
-- **GitHub**: Source control
-
-No backend, database, or external API is currently required.
-
-## Getting Started
-
-Requires Node.js 22 or newer.
-
-Clone the repository:
-
-```bash
-git clone https://github.com/moerdgid/wedding-website.git
-cd wedding-website
-```
-
-Install dependencies:
+Node 22+ is recommended.
 
 ```bash
 npm ci
-```
-
-Start the development server:
-
-```bash
 npm run dev
 ```
 
-Open the local address provided by Vite, typically `http://localhost:5173`.
+`npm run build` checks the TypeScript and builds the site. Pushing to `main` deploys through Cloudflare Pages.
 
-## Project Structure
+## A few notes
 
-| File                  | Purpose                                                     |
-| --------------------- | ----------------------------------------------------------- |
-| `src/App.tsx`         | Main application components and page structure              |
-| `src/content.ts`      | Wedding details, headings, descriptions, FAQs, and schedule |
-| `src/styles.css`      | Styling, typography, animations, and responsive layouts     |
-| `src/wildflowers.tsx` | Decorative wildflower illustrations                         |
-| `public/`             | Images, fonts, favicon, and calendar file                   |
-| `index.html`          | HTML entry point and page metadata                          |
+- `src/App.tsx` has the main page and wedding details.
+- `src/styles.css` and `src/storybook.css` handle the styling and animations.
+- `src/PhotoGallery.tsx` and `src/Storybook.tsx` handle the photo album and scrapbook.
+- `functions/api/rsvp/` contains the RSVP endpoints. `RSVP-SETUP.md` has the setup notes and known limitations.
+- Photos, fonts, and other assets are in `public/`.
 
-### Editing Content
+This is a personal project, not a template or a product. The photos are ours, and the site is designed around our wedding.
 
-Most website text and wedding information can be updated directly in `src/content.ts` without modifying the page layout.
-
-Use `src/App.tsx` for structural changes and `src/styles.css` for visual adjustments.
-
-## Deployment
-
-The website is deployed through Cloudflare Pages and connected to the GitHub repository.
-
-**Production domain:** `redinger.moerdyk.dev`
-
-Cloudflare automatically builds and deploys changes pushed to the `main` branch.
-
-| Setting           | Value           |
-| ----------------- | --------------- |
-| Framework         | Vite / React    |
-| Build command     | `npm run build` |
-| Output directory  | `dist`          |
-| Node.js           | 22              |
-| Production branch | `main`          |
-
-To build and preview locally:
-
-```bash
-npm run build
-npm run preview
-```
-
-The `dist/` and `node_modules/` directories are excluded from Git.
-
-### Access
-
-The website is currently protected using Cloudflare Access while development and wedding planning are ongoing.
-
-Access restrictions can be adjusted when the site is ready for guests.
-
-## Planned Features
-
-- Guest-specific online RSVP
-- Plus-one and attendance management
-- Dietary restrictions and guest questions
-- Finalized event schedule and travel information
-- Additional wedding details as plans are confirmed
-
-## Notes
-
-The website is a personal project built specifically for our wedding.
-
-All wedding information is subject to change as planning continues. The reception imagery is illustrative and does not represent a finalized venue setup.
+**RSVP note:** The API is intentionally disabled by default. Before opening it, guest lookups and submissions need proper access controls and abuse protection. Don't put a real guest list into a public preview.

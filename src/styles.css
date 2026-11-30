@@ -2309,11 +2309,39 @@ body {
   .postcard-flip-hint,
   .postcard-flip-symbol { transition: none; }
 }
-/* Interactive flip animations */
+/* Countdown: a little more noticeable, without adding another section. */
+.celebration-countdown {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 6px;
+  color: var(--olive);
+}
+.celebration-countdown-number {
+  font: italic clamp(37px, 5vw, 58px)/1 var(--serif);
+  color: var(--orange);
+  font-variant-numeric: tabular-nums;
+}
+.celebration-countdown-label {
+  max-width: 120px;
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* Keep the postcard and scrapbook page turns working. */
 .postcard-flip-inner {
   transition: transform 950ms ease-in-out !important;
 }
 
-.storybook-sheet {
-  transition: transform 950ms ease-in-out !important;
+@media (max-width: 760px) {
+  .celebration-countdown {
+    justify-content: flex-start;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .celebration-countdown-number {
+    font-size: clamp(36px, 10vw, 48px);
+  }
 }

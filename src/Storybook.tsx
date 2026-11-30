@@ -12,6 +12,9 @@ type StoryEvent = {
 export default function Storybook({ events }: { events: StoryEvent[] }) {
   const [page, setPage] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [turning, setTurning] = useState<number | null>(null);
+  const turningRef = useRef(false);
   const touchStart = useRef<number | null>(null);
 
   useEffect(() => {
@@ -22,8 +25,29 @@ export default function Storybook({ events }: { events: StoryEvent[] }) {
     return () => preference.removeEventListener("change", updatePreference);
   }, []);
 
-  const goToPage = (direction: number) =>
-    setPage((current) => Math.max(0, Math.min(events.length - 1, current + direction)));
+  useEffect(() => {
+    // Avoid animating the initial stack while styles and images settle.
+    const frame = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const goToPage = (direction: number) => {
+    if (turningRef.current) return;
+    const next = Math.max(0, Math.min(events.length - 1, page + direction));
+    if (next === page) return;
+    const sheetIndex = direction > 0 ? page : next;
+    turningRef.current = true;
+    setTurning(sheetIndex);
+    setPage(next);
+    if (reduceMotion) {
+      // Reduced-motion mode has no transitionend event.
+      requestAnimationFrame(() => { turningRef.current = false; setTurning(null); });
+    }
+  };
+  const finishTurn = () => {
+    turningRef.current = false;
+    setTurning(null);
+  };
   const current = page;
   const turn = (index: number) => index < page ? 1 : 0;
   const progress = events.length > 1 ? page / (events.length - 1) : 0;
@@ -31,7 +55,7 @@ export default function Storybook({ events }: { events: StoryEvent[] }) {
   return (
     <section
       id="our-story"
-      className={`storybook-section ${reduceMotion ? "storybook-reduced" : ""}`}
+      className={`storybook-section ${reduceMotion ? "storybook-reduced" : ""} ${ready ? "storybook-ready" : ""}`}
       aria-label="Our story scrapbook"
     >
       <div className="storybook-sticky">
@@ -97,10 +121,13 @@ export default function Storybook({ events }: { events: StoryEvent[] }) {
               return (
                 <article
                   className="storybook-sheet"
+                  onTransitionEnd={(e) => {
+                    if (e.target === e.currentTarget && e.propertyName === "transform" && turning === index) finishTurn();
+                  }}
                   key={`${event.date}-${event.title}`}
                   style={{
                     transform: `rotateY(${angle}deg)`,
-                    zIndex: amount >= 0.999 ? index + 1 : events.length - index,
+                    zIndex: turning === index ? events.length + 2 : amount >= 0.999 ? index + 1 : events.length - index,
                   }}
                   aria-hidden={index !== current}
                 >
