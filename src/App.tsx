@@ -207,6 +207,7 @@ function Mirrorball() {
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [postcardFlipped, setPostcardFlipped] = useState(false);
   const [days, setDays] = useState<number | null>(null);
   const [rsvpStatus, setRsvpStatus] = useState<RSVPStatus>("coming_soon");
 
@@ -361,12 +362,38 @@ export default function App() {
             </a>
           </div>
 
-          <figure className="postcard">
-            <img
-              src="/images/fav1.webp"
-              alt="A picture of Maggie and Gideon, shortly after she said yes."
-              fetchPriority="high"
-            />
+          <figure className={`postcard${postcardFlipped ? " is-flipped" : ""}`}>
+            <button
+              type="button"
+              className="postcard-flip-button"
+              onClick={() => setPostcardFlipped((flipped) => !flipped)}
+              aria-label={postcardFlipped ? "Show our engagement photo" : "Flip postcard to see our Save the Date"}
+              aria-pressed={postcardFlipped}
+              title={postcardFlipped ? "Flip back to photo" : "Flip to see our Save the Date"}
+            >
+              <span className="postcard-flip-inner">
+                <span className="postcard-face postcard-front">
+                  <img
+                    src="/images/fav1.webp"
+                    alt="Maggie and Gideon shortly after their engagement"
+                    fetchPriority="high"
+                  />
+                </span>
+                <span className="postcard-face postcard-back">
+                  <img
+                    src="/images/save-the-date-back.webp"
+                    alt="Save our date: Saturday, August 7, 2027 at Redinger Farms in Pierson, Michigan. Formal invitation to follow."
+                  />
+                </span>
+              </span>
+            </button>
+
+            <figcaption className="postcard-caption">
+              <span className="postcard-caption-copy">{wedding.hero.photoCaption}</span>
+              <span className="postcard-flip-hint" aria-hidden="true">
+              </span>
+              <span className="postcard-caption-signature">{wedding.hero.photoSignature}</span>
+            </figcaption>
 
             <div className="postmark" aria-hidden="true">
               <span>≋</span>
@@ -378,11 +405,6 @@ export default function App() {
             </div>
 
             <img className="postcard-flowers pressed-wildflowers" src="/images/pressed-wildflowers.webp" alt="" aria-hidden="true" />
-
-            <figcaption>
-              {wedding.hero.photoCaption}{" "}
-              <span>{wedding.hero.photoSignature}</span>
-            </figcaption>
           </figure>
         </section>
 
