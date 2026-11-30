@@ -32,16 +32,18 @@ export default function Storybook({ events }: { events: StoryEvent[] }) {
   }, []);
 
   const goToPage = (direction: number) => {
-    if (turningRef.current) return;
+    const mobileLayout = window.matchMedia("(max-width: 700px)").matches;
+    if (turningRef.current && !mobileLayout) return;
     const next = Math.max(0, Math.min(events.length - 1, page + direction));
     if (next === page) return;
     const sheetIndex = direction > 0 ? page : next;
     turningRef.current = true;
     setTurning(sheetIndex);
     setPage(next);
-    if (reduceMotion) {
-      // Reduced-motion mode has no transitionend event.
-      requestAnimationFrame(() => { turningRef.current = false; setTurning(null); });
+    if (mobileLayout || reduceMotion) {
+      // Mobile uses a separate page view, so no desktop sheet transition fires.
+      turningRef.current = false;
+      setTurning(null);
     }
   };
   const finishTurn = () => {
