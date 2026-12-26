@@ -545,34 +545,43 @@ export default function App() {
           <img className="rsvp-flowers rsvp-flowers-right pressed-wildflowers" src="/images/pressed-wildflowers-blue.webp" alt="" aria-hidden="true" />
 
           <div className="wrap">
-            <Star className="rsvp-star" />
-
-            <p className="eyebrow">{wedding.rsvp.eyebrow}</p>
-
-            <h2>
-              {wedding.rsvp.heading}
-              <br />
-            </h2>
-
-            <p>
-              {rsvpCopy.description}
-              <br />
-              {rsvpCopy.note}
-            </p>
+            <div className="rsvp-heading">
+              <img
+                className="rsvp-heading-flower rsvp-heading-flower-left"
+                src="/images/pressed-wildflowers.webp"
+                alt=""
+              />
+              <img
+                className="rsvp-heading-flower rsvp-heading-flower-right"
+                src="/images/pressed-wildflowers-blue.webp"
+                alt=""
+              />
+              <div className="rsvp-heading-ornament" aria-hidden="true">
+                <Star className="rsvp-star" />
+              </div>
+              <p className="eyebrow">{wedding.rsvp.eyebrow}</p>
+              <h2>{wedding.rsvp.heading}</h2>
+              <p className="rsvp-intro">
+                {rsvpCopy.description}
+                <br />
+                {rsvpCopy.note}
+              </p>
+            </div>
 
             <RSVPForm status={rsvpStatus} />
 
-            <a className="calendar-link" href="/maggie-and-gideon.ics" download>
-              Save the date to your calendar ↗
-            </a>
-
-            <p className="countdown" aria-live="off">
-              {days !== null
-                ? days > 0
-                  ? `${days} days until we celebrate`
-                  : "Here’s to love, laughter, and a great night."
-                : wedding.date}
-            </p>
+            <div className="rsvp-footer">
+              <a className="calendar-link" href="/maggie-and-gideon.ics" download>
+                Save the date to your calendar ↗
+              </a>
+              <p className="countdown" aria-live="off">
+                {days !== null
+                  ? days > 0
+                    ? `${days} days until we celebrate`
+                    : "Here’s to love, laughter, and a great night."
+                  : wedding.date}
+              </p>
+            </div>
           </div>
         </section>
       </main>

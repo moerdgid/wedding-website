@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { RSVPStatus } from "./App";
 
 type Guest = {
@@ -12,6 +12,20 @@ type Guest = {
 type MealOption = { id: string; label: string };
 type Invitation = { id: string; label: string; guests: Guest[]; mealOptions: MealOption[] };
 type SearchResult = { id: string; label: string; names: string[] };
+
+function guestStatus(guest: Guest, mealOptions: MealOption[]) {
+  if (guest.attending === null) return "Not answered";
+  if (!guest.attending) return "Not attending";
+  return mealOptions.some((option) => option.id === guest.pizza)
+    ? "Attending"
+    : "Choose pizza";
+}
+
+function isComplete(guest: Guest, mealOptions: MealOption[]) {
+  const state = guestStatus(guest, mealOptions);
+  return state === "Attending" || state === "Not attending";
+}
+
 const request = async (url: string, options?: RequestInit) => {
   const res = await fetch(url, {
     ...options,
@@ -31,10 +45,83 @@ export default function RSVPForm({ status }: { status: RSVPStatus }) {
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
+  const [activeGuestIndex, setActiveGuestIndex] = useState(0);
   const formRef = useRef<HTMLDivElement>(null);
+  const guestRailRef = useRef<HTMLDivElement>(null);
+  const guestHeadingRef = useRef<HTMLHeadingElement>(null);
+  const focusGuestHeading = useRef(false);
+
+  const activeGuest = invitation?.guests[activeGuestIndex];
+  const guestCount = invitation?.guests.length ?? 0;
+  const completeCount = invitation
+    ? invitation.guests.filter((guest) => isComplete(guest, invitation.mealOptions)).length
+    : 0;
+  const allComplete = guestCount > 0 && completeCount === guestCount;
+
+  // Keep the selected name visible without scrolling the whole page.
+  useEffect(() => {
+    const rail = guestRailRef.current;
+    const selected = rail?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+    if (rail && selected) {
+      const railRect = rail.getBoundingClientRect();
+      const buttonRect = selected.getBoundingClientRect();
+      if (buttonRect.left < railRect.left + 4) {
+        rail.scrollLeft += buttonRect.left - railRect.left - 4;
+      } else if (buttonRect.right > railRect.right - 4) {
+        rail.scrollLeft += buttonRect.right - railRect.right + 4;
+      }
+    }
+    if (focusGuestHeading.current) {
+      const heading = guestHeadingRef.current;
+      heading?.focus({ preventScroll: true });
+      if (heading && heading.getBoundingClientRect().top < 24) {
+        heading.scrollIntoView({ block: "nearest", behavior: "auto" });
+      }
+      focusGuestHeading.current = false;
+    }
+  }, [activeGuestIndex, saved, guestCount]);
+
+  function showGuest(index: number, focusHeading = false) {
+    if (loading || !invitation || index < 0 || index >= guestCount) return;
+    if (index !== activeGuestIndex) {
+      focusGuestHeading.current = focusHeading;
+      setActiveGuestIndex(index);
+    }
+    setError("");
+  }
+
+  function backToSearch() {
+    setInvitation(null);
+    setActiveGuestIndex(0);
+    setSaved(false);
+    setResults([]);
+    setHasSearched(false);
+    setError("");
+  }
+
+  function nextGuest() {
+    if (!invitation || !activeGuest) return;
+    if (!isComplete(activeGuest, invitation.mealOptions)) {
+      setError(
+        activeGuest.attending === null
+          ? "Please select whether this guest will attend."
+          : "Please choose a pizza preference.",
+      );
+      return;
+    }
+    // Move to the next unfinished guest, wrapping around if needed.
+    for (let offset = 1; offset < guestCount; offset++) {
+      const index = (activeGuestIndex + offset) % guestCount;
+      if (!isComplete(invitation.guests[index], invitation.mealOptions)) {
+        showGuest(index, true);
+        return;
+      }
+    }
+  }
 
   async function search(event: FormEvent) {
     event.preventDefault();
+    if (loading) return;
     setHasSearched(true);
     setError("");
     setSaved(false);
@@ -65,11 +152,19 @@ export default function RSVPForm({ status }: { status: RSVPStatus }) {
         method: "POST",
         body: JSON.stringify({ id }),
       });
-      setInvitation(data.invitation);
+      const nextInvitation: Invitation = data.invitation;
+      const firstIncomplete = nextInvitation.guests.findIndex(
+        (guest) => !isComplete(guest, nextInvitation.mealOptions),
+      );
+      setActiveGuestIndex(Math.max(0, firstIncomplete));
+      setInvitation(nextInvitation);
+      setSaved(false);
 
       requestAnimationFrame(() => {
         formRef.current?.scrollIntoView({
-          behavior: "smooth",
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth",
           block: "start",
         });
       });
@@ -80,6 +175,7 @@ export default function RSVPForm({ status }: { status: RSVPStatus }) {
     }
   }
   function update(id: number, patch: Partial<Guest>) {
+    if (loading) return;
     setInvitation(
       (old) =>
         old && {
@@ -88,18 +184,20 @@ export default function RSVPForm({ status }: { status: RSVPStatus }) {
         },
     );
     setSaved(false);
+    setError("");
   }
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (!invitation) return;
-    if (invitation.guests.some((g) => g.attending === null)) {
-      setError("Please respond for each guest.");
+    const incomplete = invitation.guests.findIndex(
+      (guest) => !isComplete(guest, invitation.mealOptions),
+    );
+    if (incomplete !== -1) {
+      showGuest(incomplete, true);
+      setError("Please complete each guest's response before saving.");
       return;
     }
-    if (invitation.guests.some((g) => g.attending && !g.pizza)) {
-      setError("Please choose a pizza preference for each attending guest.");
-      return;
-    }
+    if (!guestCount || loading || saved) return;
     setLoading(true);
     setError("");
     try {
@@ -142,8 +240,10 @@ export default function RSVPForm({ status }: { status: RSVPStatus }) {
     <div className="rsvp-form-wrap" ref={formRef}>
       {!invitation ? (
         <>
-          <h3>Find your invitation</h3>
-          <p>Enter your first and last name to find your invitation.</p>
+          <div className="rsvp-search-heading">
+            <h3>Find your invitation</h3>
+            <p>Enter your first and last name below.</p>
+          </div>
           <form className="rsvp-search" onSubmit={search}>
             <label htmlFor="rsvp-name">Your name</label>
             <div>
@@ -156,12 +256,12 @@ export default function RSVPForm({ status }: { status: RSVPStatus }) {
                 required
               />
               <button disabled={loading} type="submit">
-                Find invitation ↗
+                {loading ? "Searching..." : "Find invitation ↗"}
               </button>
             </div>
           </form>
           {results.length > 0 && (
-            <div className="rsvp-results">
+            <div className="rsvp-results" aria-live="polite">
               <p>Select your invitation:</p>
               {results.map((r) => (
                 <button
@@ -170,8 +270,11 @@ export default function RSVPForm({ status }: { status: RSVPStatus }) {
                   disabled={loading}
                   onClick={() => choose(r.id)}
                 >
-                  <strong>{r.label}</strong>
-                  <small>{r.names.join(" · ")}</small>
+                  <span className="rsvp-result-copy">
+                    <strong>{r.label}</strong>
+                    <small>{r.names.join(" · ")}</small>
+                  </span>
+                  <span className="rsvp-result-arrow" aria-hidden="true">↗</span>
                 </button>
               ))}
             </div>
@@ -186,134 +289,215 @@ export default function RSVPForm({ status }: { status: RSVPStatus }) {
       ) : (
         <>
           <div className="rsvp-invitation-heading">
-            <p className="eyebrow">YOUR INVITATION</p>
-            <h3>{invitation.label}</h3>
-            <p>
-              Please confirm the response for each person below. You can update
-              your answers anytime before RSVPs close.
-            </p>
-          </div>
-          <form onSubmit={submit}>
-            {invitation.guests.map((guest, index) => (
-              <div className="rsvp-guest" key={guest.id}>
-                <div className="rsvp-guest-title">
-                  <h4>{guest.name}</h4>
-                  <span>GUEST {String(index + 1).padStart(2, "0")}</span>
-                </div>
-                <fieldset>
-                  <legend>RSVP for {guest.name.split(" ")[0]}</legend>
-                  <div className="rsvp-choice-row">
-                    <label>
-                      <input
-                        type="radio"
-                        name={`attend-${guest.id}`}
-                        checked={guest.attending === true}
-                        onChange={() => update(guest.id, { attending: true })}
-                      />{" "}
-                      Attending
-                    </label>
-                    <label>
-                      <input
-                        type="radio"
-                        name={`attend-${guest.id}`}
-                        checked={guest.attending === false}
-                        onChange={() =>
-                          update(guest.id, {
-                            attending: false,
-                            pizza: null,
-                            glutenFree: false,
-                            vegan: false,
-                          })
-                        }
-                      />{" "}
-                      Unable to attend
-                    </label>
-                  </div>
-                </fieldset>
-                {guest.attending && (
-                  <div className="rsvp-food">
-                    <fieldset>
-                      <legend>Pizza preference</legend>
-                      <p className="rsvp-field-hint">
-                        Menu to be finalized. Choices can be updated before
-                        RSVPs close.
-                      </p>
-                      <div className="rsvp-pizza-choices">
-                        {invitation.mealOptions.map((p) => (
-                          <label key={p.id}>
-                            <input
-                              type="radio"
-                              name={`pizza-${guest.id}`}
-                              checked={guest.pizza === p.id}
-                              onChange={() => update(guest.id, { pizza: p.id })}
-                            />{" "}
-                            {p.label}
-                          </label>
-                        ))}
-                      </div>
-                    </fieldset>
-                    <fieldset>
-                      <legend>Dietary restrictions</legend>
-                      <div className="rsvp-choice-row">
-                        <label>
-                          <input
-                            type="checkbox"
-                            checked={guest.glutenFree}
-                            onChange={(e) =>
-                              update(guest.id, { glutenFree: e.target.checked })
-                            }
-                          />{" "}
-                          Gluten-free
-                        </label>
-                        <label>
-                          <input
-                            type="checkbox"
-                            checked={guest.vegan}
-                            onChange={(e) =>
-                              update(guest.id, { vegan: e.target.checked })
-                            }
-                          />{" "}
-                          Vegan
-                        </label>
-                      </div>
-                    </fieldset>
-                  </div>
-                )}
-              </div>
-            ))}
-            <div className="rsvp-actions">
+            <div className="rsvp-invitation-top">
+              <h3>{invitation.label}</h3>
               <button
                 type="button"
                 className="rsvp-back"
-                onClick={() => {
-                  setInvitation(null);
-                  setSaved(false);
-                  setResults([]);
-                  setHasSearched(false);
-                  setError("");
-                }}
+                disabled={loading}
+                onClick={backToSearch}
               >
                 ← Back to search
               </button>
-              <button type="submit" disabled={loading || saved}>
-                {loading
-                  ? "Saving..."
-                  : saved
-                    ? "Responses saved ✓"
-                    : "Save our responses ↗"}
+            </div>
+            {!saved && (
+              <p>
+                {guestCount > 1
+                  ? "Respond for each guest, then save your responses together."
+                  : "Select your response below."}
+              </p>
+            )}
+          </div>
+
+          {saved ? (
+            <div className="rsvp-success">
+              <div role="status">
+                <strong>You're all set!</strong>
+                <p>Your responses have been saved. Thank you for letting us know!</p>
+              </div>
+              <ul className="rsvp-confirmation-list">
+                {invitation.guests.map((guest) => (
+                  <li key={guest.id}>
+                    <span>{guest.name}</span>
+                    <span>{guest.attending ? "Attending" : "Not attending"}</span>
+                  </li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                className="rsvp-edit-responses"
+                onClick={() => setSaved(false)}
+              >
+                Edit responses
               </button>
             </div>
-            {saved && (
-              <div className="rsvp-success" role="status">
-                <strong>You're all set!</strong>
-                <p>
-                  Your responses have been saved. Thank you for letting us know!
-                  You can return anytime before RSVPs close to update your
-                  answers.
-                </p>
+          ) : (
+            <form onSubmit={submit}>
+              {guestCount === 0 && (
+                <p className="rsvp-help">No guests are listed for this invitation. Please contact Maggie & Gideon.</p>
+              )}
+              {guestCount > 1 && (
+                <>
+                  <div className="rsvp-guest-progress">
+                    <span>Guests</span>
+                    <span aria-live="polite">{completeCount} of {guestCount} complete</span>
+                  </div>
+                  <div
+                    className="rsvp-guest-rail"
+                    ref={guestRailRef}
+                    role="group"
+                    aria-label="Choose a guest"
+                  >
+                    {invitation.guests.map((guest, index) => {
+                      const response = guestStatus(guest, invitation.mealOptions);
+                      return (
+                        <button
+                          key={guest.id}
+                          type="button"
+                          className="rsvp-guest-tab"
+                          aria-pressed={index === activeGuestIndex}
+                          aria-controls="rsvp-active-guest"
+                          disabled={loading}
+                          onClick={() => showGuest(index)}
+                        >
+                          <span className="rsvp-tab-name">{guest.name}</span>
+                          <small
+                            className={isComplete(guest, invitation.mealOptions) ? "rsvp-tab-complete" : ""}
+                          >
+                            {response}
+                          </small>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
+
+              {activeGuest && (
+                <section
+                  className="rsvp-guest"
+                  id="rsvp-active-guest"
+                  aria-labelledby="rsvp-active-guest-name"
+                >
+                  <h4 id="rsvp-active-guest-name" ref={guestHeadingRef} tabIndex={-1}>
+                    {activeGuest.name}
+                  </h4>
+                  <fieldset disabled={loading}>
+                    <legend>Will you attend?</legend>
+                    <div className="rsvp-choice-row">
+                      <label>
+                        <input
+                          type="radio"
+                          name={`attend-${activeGuest.id}`}
+                          checked={activeGuest.attending === true}
+                          onChange={() => update(activeGuest.id, { attending: true })}
+                        />
+                        Attending
+                      </label>
+                      <label>
+                        <input
+                          type="radio"
+                          name={`attend-${activeGuest.id}`}
+                          checked={activeGuest.attending === false}
+                          onChange={() =>
+                            update(activeGuest.id, {
+                              attending: false,
+                              pizza: null,
+                              glutenFree: false,
+                              vegan: false,
+                            })
+                          }
+                        />
+                        Unable to attend
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  {activeGuest.attending === true && (
+                    <div className="rsvp-food">
+                      <fieldset disabled={loading}>
+                        <legend>Pizza preference</legend>
+                        <select
+                          aria-label="Pizza preference"
+                          value={
+                            invitation.mealOptions.some((p) => p.id === activeGuest.pizza)
+                              ? activeGuest.pizza ?? ""
+                              : ""
+                          }
+                          onChange={(e) =>
+                            update(activeGuest.id, { pizza: e.target.value || null })
+                          }
+                        >
+                          <option value="">Choose a pizza</option>
+                          {invitation.mealOptions.map((option) => (
+                            <option key={option.id} value={option.id}>
+                              {option.label}
+                            </option>
+                          ))}
+                        </select>
+                      </fieldset>
+                      <fieldset disabled={loading}>
+                        <legend>Dietary restrictions</legend>
+                        <div className="rsvp-dietary-choices">
+                          <label>
+                            <input
+                              type="checkbox"
+                              checked={activeGuest.glutenFree}
+                              onChange={(e) =>
+                                update(activeGuest.id, { glutenFree: e.target.checked })
+                              }
+                            />
+                            Gluten-free
+                          </label>
+                          <label>
+                            <input
+                              type="checkbox"
+                              checked={activeGuest.vegan}
+                              onChange={(e) =>
+                                update(activeGuest.id, { vegan: e.target.checked })
+                              }
+                            />
+                            Vegan
+                          </label>
+                        </div>
+                      </fieldset>
+                    </div>
+                  )}
+                </section>
+              )}
+
+              <div className="rsvp-actions">
+                {activeGuestIndex > 0 ? (
+                  <button
+                    type="button"
+                    className="rsvp-back"
+                    disabled={loading}
+                    onClick={() => showGuest(activeGuestIndex - 1, true)}
+                  >
+                    ← Previous guest
+                  </button>
+                ) : null}
+                {guestCount > 1 && !allComplete ? (
+                  <button
+                    type="button"
+                    className="rsvp-primary-action"
+                    disabled={loading}
+                    onClick={nextGuest}
+                  >
+                    Next guest →
+                  </button>
+                ) : (
+                  <button
+                    type="submit"
+                    className="rsvp-primary-action"
+                    disabled={loading || guestCount === 0}
+                  >
+                    {loading ? "Saving..." : guestCount === 1 ? "Save response" : "Save responses"} ↗
+                  </button>
+                )}
               </div>
-            )}
-          </form>
+            </form>
+          )}
         </>
       )}
       {error && (
