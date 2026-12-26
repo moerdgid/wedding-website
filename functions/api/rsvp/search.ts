@@ -1,37 +1,36 @@
-import { json, guard, db, type Env } from "./_shared";
-export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
-  const denied = guard(env) || db(env);
-  if (denied) return denied;
-  const name =
-    new URL(request.url).searchParams
-      .get("name")
-      ?.trim()
-      .replace(/\s+/g, " ") || "";
-  if (name.length < 3 || name.length > 100)
-    return json({ error: "Enter a valid name." }, 400);
-  const matching = await env.DB.prepare(
-    "SELECT DISTINCT invitation_id FROM guests WHERE name = ? COLLATE NOCASE LIMIT 8",
-  )
-    .bind(name)
-    .all<{ invitation_id: number }>();
-  const results = [];
-  for (const row of matching.results) {
-    const inv = await env.DB.prepare(
-      "SELECT id, label FROM invitations WHERE id = ?",
-    )
-      .bind(row.invitation_id)
-      .first<{ id: number; label: string }>();
-    const guests = await env.DB.prepare(
-      "SELECT name FROM guests WHERE invitation_id = ? ORDER BY id",
-    )
-      .bind(row.invitation_id)
-      .all<{ name: string }>();
-    if (inv)
-      results.push({
-        id: inv.id,
-        label: inv.label,
-        names: guests.results.map((g) => g.name),
-      });
-  }
-  return json({ results });
-};
+import { json, readBody, withOpenRsvp, type Context } from "./_shared";
+import { issueInvitationToken } from "./_token";
+
+export const onRequestPost = (context: Context) =>
+  withOpenRsvp(context, async (sql, secret) => {
+    const body = await readBody(context.request);
+    const name = typeof body?.name === "string"
+      ? body.name.trim().replace(/\s+/g, " ")
+      : "";
+    if (name.length < 3 || name.length > 100)
+      return json({ error: "Enter a valid first and last name." }, 400);
+
+    const rows = await sql`
+      WITH matching AS (
+        SELECT DISTINCT i.id, i.label
+        FROM wedding.guests g
+        JOIN wedding.invitations i ON i.id = g.invitation_id
+        WHERE LOWER(REGEXP_REPLACE(BTRIM(g.first_name || ' ' || g.last_name), '[[:space:]]+', ' ', 'g')) = LOWER(${name})
+          AND NOT g.is_plus_one
+        ORDER BY i.id
+        LIMIT 8
+      )
+      SELECT m.id, m.label,
+        ARRAY_AGG(BTRIM(g.first_name || ' ' || g.last_name) ORDER BY g.id) AS names
+      FROM matching m
+      JOIN wedding.guests g ON g.invitation_id = m.id
+      GROUP BY m.id, m.label
+      ORDER BY m.id
+    `;
+    const results = await Promise.all(rows.map(async (row) => ({
+      id: await issueInvitationToken(secret, row.id),
+      label: row.label,
+      names: row.names,
+    })));
+    return json({ results });
+  });
