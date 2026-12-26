@@ -8,3 +8,5 @@ dist/
 .DS_Store
 .wrangler-test/
 *.tsbuildinfo
+.dev.vars
+.dev.vars.*

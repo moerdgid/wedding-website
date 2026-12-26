@@ -1,35 +1,34 @@
-# RSVP setup (Cloudflare Pages + D1)
+# RSVP setup
 
-## Current state
+The RSVP backend uses Fulcrum (Neon PostgreSQL), not D1. The site stays on Cloudflare Pages. The SQL migrations in migrations/neon/ document the schema and restricted app role; the old D1 migration is retained for reference, not for execution against Neon.
 
-RSVPs default to `coming_soon` on both the frontend and API. Nothing is submitted until you explicitly configure `RSVP_STATUS=open` on the server. The front-end preview uses the same default. This is intentionally **not** a login system: name-based search lets someone who knows a guest's name see and edit that invitation. Decide whether that privacy tradeoff is acceptable before launch.
+## Environments
 
-## Before opening
+- Cloudflare preview and local testing: Fulcrum dev branch, fictional guests only.
+- Cloudflare production: Fulcrum production branch, real guest data only after testing.
+- Use branch-specific wedding_app credentials, never neondb_owner.
+- Set DATABASE_URL and RSVP_TOKEN_SECRET as encrypted Cloudflare Pages secrets for each environment. For local testing, put them in .dev.vars (ignored by Git).
+- Generate a different random RSVP_TOKEN_SECRET of at least 32 characters for each environment. Do not commit either secret.
+- Run npm run build followed by npx wrangler pages dev dist for local full-stack testing. npm run dev alone only serves Vite.
 
-1. Create a D1 database in Cloudflare, and bind it to the **Pages** project as `DB` for production and preview environments. Add the binding to Cloudflare Pages settings, or configure `wrangler.toml` with the correct database name and ID. Do not invent IDs.
-2. Apply `migrations/0001_rsvp.sql` to the D1 database with the Cloudflare dashboard SQL console or Wrangler D1 execute.
-3. Add invitations and guests. For example, in the D1 SQL console:
+Create the database schema and role only if they do not already exist. Set an initial temporary role password, then use Neon's password reset to generate the actual credential. Keep the database closed in production.
+
+## RSVP availability
+
+The value in wedding.settings (id = 1) controls availability. The initial value is coming_soon. The app also checks rsvp_deadline, inclusive in America/Detroit local time. The frontend defaults to coming soon if the backend is unavailable. The old RSVP_STATUS environment variable is no longer used.
+
+Use SQL as an administrator on the intended branch:
 
 ```sql
-INSERT INTO invitations (label) VALUES ('The Smith Family');
-INSERT INTO guests (invitation_id, name) VALUES
-  ((SELECT id FROM invitations WHERE label = 'The Smith Family'), 'John Smith'),
-  ((SELECT id FROM invitations WHERE label = 'The Smith Family'), 'Jane Smith');
+UPDATE wedding.settings SET rsvp_status = 'open' WHERE id = 1;
 ```
 
-4. Test on a protected **preview** deployment first. In Cloudflare Pages environment variables set `RSVP_STATUS=open` for preview. Leave production at `coming_soon`.
-5. Replace `PIZZA_OPTIONS` in `src/rsvpConfig.ts` with your three final pizza labels **before opening**. Keep the IDs unchanged.
-6. When ready to launch, set `RSVP_STATUS=open` in production **and** change the frontend `RSVP_STATUS` in `src/rsvpConfig.ts` to `open`, then redeploy. To close, set the server variable to `closed` (this immediately blocks requests), then optionally update the frontend.
+Close with closed, or use coming_soon before invites go out. Do not open production before verifying credentials, data, application access and abuse protection.
 
-## Important production safeguards still needed
+Meal choices come from wedding.meal_options. Keep no_preference active. Deactivate old options instead of deleting choices already referenced by RSVP rows.
 
-This is an initial working implementation, **not yet production-ready** for personal guest data. Before opening, add rate limiting / bot protection to lookup and write endpoints, restrict or minimize name-search exposure, and add a private guest-management and reporting workflow. Name-only lookup does not authenticate guests, and the invitation endpoint is addressable by numeric ID. For now keep RSVP closed until those issues are addressed. Do not publish real guest data to a public preview.
+## Public access
 
-## API routes
+Guests can search by exact name. The API returns short-lived signed invitation credentials automatically, not invitation codes guests must enter. Direct numeric invitation lookups are no longer supported. A search using a known guest name is still not identity verification; a person who knows or guesses a guest name can potentially view and change that invitation. Protect preview access and configure rate limiting/bot protection for the public API on every reachable production hostname before opening. The app role cannot read household addresses, contact details or administrative notes. Plus-one placeholders are managed by the organizers and cannot be used to search for an invitation.
 
-- `GET /api/rsvp/status`: public availability state
-- `GET /api/rsvp/search?name=...`: exact-name search (open only)
-- `GET /api/rsvp/invitation?id=...`: invitation with individual responses (open only)
-- `POST /api/rsvp/respond`: save all guests' responses in one batch (open only)
-
-D1 is required to serve guest data. `npm run dev` runs Vite only, so the live RSVP endpoints require a Cloudflare Pages Functions environment (such as `wrangler pages dev dist --d1 DB=<local-db-id>` with a suitable local binding).
+The submission validates the whole party and writes all responses atomically. Dietary notes are for future admin functionality; leave that column NULL for now because the current public form cannot edit it.

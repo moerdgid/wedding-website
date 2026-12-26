@@ -14,6 +14,7 @@
     "format": "prettier --write src index.html vite.config.ts"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "react": "19.2.6",
     "react-dom": "19.2.6"
   },

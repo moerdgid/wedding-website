@@ -1,6 +1,5 @@
 import { useRef, useState, type FormEvent } from "react";
 import type { RSVPStatus } from "./App";
-import { PIZZA_OPTIONS } from "./rsvpConfig";
 
 type Guest = {
   id: number;
@@ -10,16 +9,18 @@ type Guest = {
   glutenFree: boolean;
   vegan: boolean;
 };
-type Invitation = { id: number; label: string; guests: Guest[] };
-type SearchResult = { id: number; label: string; names: string[] };
+type MealOption = { id: string; label: string };
+type Invitation = { id: string; label: string; guests: Guest[]; mealOptions: MealOption[] };
+type SearchResult = { id: string; label: string; names: string[] };
 const request = async (url: string, options?: RequestInit) => {
   const res = await fetch(url, {
     ...options,
     headers: { "Content-Type": "application/json", ...options?.headers },
   });
-  const body = await res.json();
+  const body = await res.json().catch(() => null);
   if (!res.ok)
-    throw new Error(body.error || "Something went wrong. Please try again.");
+    throw new Error(body?.error || "Something went wrong. Please try again.");
+  if (!body) throw new Error("RSVP service is unavailable. Please try again.");
   return body;
 };
 export default function RSVPForm({ status }: { status: RSVPStatus }) {
@@ -45,9 +46,10 @@ export default function RSVPForm({ status }: { status: RSVPStatus }) {
     }
     setLoading(true);
     try {
-      const data = await request(
-        `/api/rsvp/search?name=${encodeURIComponent(name.trim())}`,
-      );
+      const data = await request("/api/rsvp/search", {
+        method: "POST",
+        body: JSON.stringify({ name: name.trim() }),
+      });
       setResults(data.results);
     } catch (e) {
       setError((e as Error).message);
@@ -55,11 +57,14 @@ export default function RSVPForm({ status }: { status: RSVPStatus }) {
       setLoading(false);
     }
   }
-  async function choose(id: number) {
+  async function choose(id: string) {
     setLoading(true);
     setError("");
     try {
-      const data = await request(`/api/rsvp/invitation?id=${id}`);
+      const data = await request("/api/rsvp/invitation", {
+        method: "POST",
+        body: JSON.stringify({ id }),
+      });
       setInvitation(data.invitation);
 
       requestAnimationFrame(() => {
@@ -234,7 +239,7 @@ export default function RSVPForm({ status }: { status: RSVPStatus }) {
                         RSVPs close.
                       </p>
                       <div className="rsvp-pizza-choices">
-                        {PIZZA_OPTIONS.map((p) => (
+                        {invitation.mealOptions.map((p) => (
                           <label key={p.id}>
                             <input
                               type="radio"
@@ -245,17 +250,6 @@ export default function RSVPForm({ status }: { status: RSVPStatus }) {
                             {p.label}
                           </label>
                         ))}
-                        <label>
-                          <input
-                            type="radio"
-                            name={`pizza-${guest.id}`}
-                            checked={guest.pizza === "no_preference"}
-                            onChange={() =>
-                              update(guest.id, { pizza: "no_preference" })
-                            }
-                          />{" "}
-                          No preference
-                        </label>
                       </div>
                     </fieldset>
                     <fieldset>
@@ -294,6 +288,9 @@ export default function RSVPForm({ status }: { status: RSVPStatus }) {
                 onClick={() => {
                   setInvitation(null);
                   setSaved(false);
+                  setResults([]);
+                  setHasSearched(false);
+                  setError("");
                 }}
               >
                 ← Back to search
