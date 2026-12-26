@@ -1,0 +1,757 @@
+/* Guest-facing mobile refinements. The original stationery, artwork and
+   typography remain in styles.css and storybook.css. */
+.mobile-header-actions,
+.record-mobile-label,
+.storybook-mobile-intro,
+.gallery-arrow-label {
+  display: none;
+}
+
+.storybook-intro .storybook-desktop-intro {
+  font-size: 14px;
+}
+
+/* No additional caption control; the postcard itself is the flip button. */
+.hero .postcard .postcard-caption {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.hero .postcard-caption-signature {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.gallery-viewer-main figure {
+  touch-action: pan-y pinch-zoom;
+}
+
+.rsvp-form-wrap .rsvp-next {
+  min-height: 48px;
+  padding: 10px 15px;
+  border: 1px solid #828a65;
+  border-radius: 3px;
+  color: var(--rsvp-olive);
+  background: var(--rsvp-paper);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rsvp-form-wrap .rsvp-next:not(:disabled):hover {
+  border-color: var(--rsvp-wine);
+}
+
+.rsvp-actions .rsvp-primary-action:disabled {
+  background: #b2b69b;
+  color: #414a30;
+  border-color: #8f9575;
+  opacity: 1;
+  box-shadow: none;
+}
+
+.rsvp-save-hint {
+  margin-top: 10px;
+  text-align: right;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #464e35;
+}
+
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 80px;
+  }
+
+  .skip-link:focus {
+    z-index: 101;
+  }
+
+  /* Keep the primary guest actions reachable from anywhere on the page. */
+  .site-header.wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    height: 64px;
+    padding: 0 16px;
+    background: #353e2b;
+    border-bottom: 1px solid #f5edda35;
+  }
+
+  .site-header .monogram {
+    font-size: 32px;
+    line-height: 1;
+    padding: 8px 0;
+  }
+
+  .site-header .monogram span {
+    font-size: 22px;
+  }
+
+  .mobile-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mobile-rsvp-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 7px 15px;
+    background: #d99b91;
+    border: 1px solid #c78980;
+    color: #40332a;
+    border-radius: 24px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .045em;
+  }
+
+  .site-header .menu-toggle {
+    display: block;
+    min-height: 44px;
+    padding: 7px 13px;
+    font-size: 11px;
+    letter-spacing: .07em;
+  }
+
+  .site-header .nav.open {
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 10px;
+    padding: 12px 16px 16px;
+    align-items: stretch;
+  }
+
+  .site-header .nav.open a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    text-align: center;
+    padding: 9px 8px;
+    border-bottom: 1px solid #b5b19776;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .site-header .nav.open .rsvp-link {
+    border: 1px solid #733932;
+  }
+
+  /* Trim oversized gaps, not the character of the layout. */
+  .section-space {
+    padding-block: 52px;
+  }
+
+  .hero.wrap {
+    gap: 30px;
+    padding-top: 24px;
+    padding-bottom: 42px;
+  }
+
+  .hero::before {
+    inset: 0 calc(50% - 50vw);
+  }
+
+  .hero .mirrorball {
+    top: -28px;
+    left: 0;
+    width: clamp(47px, 12vw, 72px);
+    height: clamp(75px, 18vw, 108px);
+    z-index: -1;
+    opacity: .9;
+  }
+
+  .hero h1 {
+    font-size: clamp(64px, 18vw, 120px);
+  }
+
+  .hero-copy > .eyebrow {
+    display: none;
+  }
+
+  .hero-tagline {
+    margin-top: 20px;
+  }
+
+  .hero-copy .date-line {
+    margin: 18px 0 20px;
+  }
+
+  .hero .button.primary {
+    min-height: 44px;
+  }
+
+  .hero .postcard {
+    width: min(100%, 460px);
+    margin-inline: auto;
+  }
+
+  .hero .postcard .postcard-caption {
+    min-height: 40px;
+    gap: 9px;
+    padding-block: 10px;
+  }
+
+  .hero .postcard-caption-copy {
+    overflow-wrap: anywhere;
+  }
+
+  /* Compact record sleeve with its link visible beside the record. */
+  #celebration.intro {
+    gap: 28px;
+  }
+
+  #celebration .record-art {
+    display: grid;
+    grid-template-columns: clamp(83px, 25vw, 120px) minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr;
+    align-items: center;
+    justify-items: start;
+    gap: 6px 15px;
+    padding: 15px;
+    max-width: 460px;
+    width: 100%;
+    margin: 0 auto 6px;
+    aspect-ratio: auto;
+    transform: rotate(-.5deg);
+    background: #e9b6bf;
+  }
+
+  #celebration .record {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 100%;
+  }
+
+  #celebration .record-label b {
+    font-size: clamp(8px, 2.3vw, 13px);
+    line-height: 1;
+    margin: 0;
+  }
+
+  #celebration .record-label span,
+  #celebration .record-label small,
+  #celebration .record-label .star {
+    display: none;
+  }
+
+  #celebration .record-note {
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    margin: 0;
+    color: #693f35;
+    font-size: 23px;
+  }
+
+  #celebration .record-discovery {
+    position: static;
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    opacity: 1;
+    color: #414a30;
+    font: 600 13px/1.35 var(--sans);
+    white-space: normal;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .record-mobile-label {
+    display: inline;
+  }
+
+  .record-desktop-label,
+  #celebration .record-star {
+    display: none;
+  }
+
+  /* Preserve the original paper cards and their slight rotation. */
+  .evening {
+    padding-block: 45px;
+  }
+
+  .evening-title {
+    margin-bottom: 27px;
+  }
+
+  .evening-grid {
+    gap: 18px;
+  }
+
+  .evening-grid article,
+  .evening-grid article:first-child,
+  .evening-grid article:nth-child(2),
+  .evening-grid article:last-child {
+    padding: 21px 22px 23px;
+  }
+
+  .evening h3 {
+    margin: 0 0 9px;
+    font-size: 32px;
+  }
+
+  .evening-grid p {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  /* Keep the scattered polaroids as the feature; a modest link follows them. */
+  .gallery-section {
+    padding: 47px 0 45px;
+  }
+
+  .gallery-teaser {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .gallery-teaser-copy {
+    display: contents;
+  }
+
+  .gallery-teaser-copy h2 {
+    margin: 0 0 2px;
+  }
+
+  .gallery-teaser-description {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .gallery-polaroid-stack {
+    width: 100%;
+    max-width: 410px;
+    height: clamp(220px, 65vw, 300px);
+    margin: 12px auto 4px;
+  }
+
+  .gallery-polaroid {
+    width: 43%;
+  }
+
+  .gallery-polaroid-1 {
+    left: 4%;
+    top: 12%;
+  }
+
+  .gallery-polaroid-2 {
+    left: 29%;
+    top: 2%;
+  }
+
+  .gallery-polaroid-3 {
+    left: 53%;
+    top: 17%;
+  }
+
+  .gallery-open-button {
+    order: 10;
+    align-self: center;
+    min-height: 46px;
+    margin: 4px 0 0;
+    padding: 10px 20px;
+  }
+
+  /* Larger full-screen photos, with easy-to-reach navigation. */
+  .gallery-viewer {
+    padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+  }
+
+  .gallery-viewer-top button {
+    min-height: 44px;
+  }
+
+  .gallery-viewer-main {
+    display: grid;
+    flex: 1 1 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .gallery-viewer-main figure {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding: 9px 0;
+    overflow: hidden;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .gallery-viewer-main img {
+    max-height: 100%;
+    min-height: 0;
+    min-width: 0;
+    object-fit: contain;
+  }
+
+  .gallery-viewer-main .gallery-viewer-arrow {
+    grid-row: 2;
+    min-height: 46px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    font-size: 21px;
+    border-radius: 3px;
+  }
+
+  .gallery-viewer-main .gallery-viewer-arrow:first-child {
+    grid-column: 1;
+  }
+
+  .gallery-viewer-main .gallery-viewer-arrow:last-child {
+    grid-column: 2;
+  }
+
+  .gallery-arrow-label {
+    display: inline;
+    font-size: 14px;
+  }
+
+  /* Retain the original travel and registry layouts and generous type. */
+  .travel {
+    gap: 30px;
+  }
+
+  .faq summary {
+    min-height: 46px;
+  }
+
+  .registry-section {
+    padding-block: 48px 54px;
+  }
+
+  .registry-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Original walnut and sage tones, with room for all guest selectors. */
+  .rsvp-section {
+    padding: 44px 16px;
+  }
+
+  .rsvp-section > .wrap {
+    width: 100%;
+    padding: 32px 12px 25px;
+    border-width: 11px;
+    border-image-width: 11px;
+  }
+
+  .rsvp-section > .wrap::before {
+    inset: -10px;
+  }
+
+  .rsvp-section .rsvp-heading h2 {
+    font-size: clamp(32px, 8.6vw, 46px);
+  }
+
+  .rsvp-form-wrap {
+    margin: 20px auto 16px;
+    padding: 18px 13px;
+  }
+
+  .rsvp-search input,
+  .rsvp-form-wrap .rsvp-food select {
+    font-size: 16px;
+  }
+
+  .rsvp-invitation-top {
+    gap: 5px 9px;
+    align-items: center;
+  }
+
+  .rsvp-invitation-top h3 {
+    flex: 1 1 150px;
+    min-width: 0;
+  }
+
+  .rsvp-guest-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 8px 0 16px;
+  }
+
+  .rsvp-form-wrap .rsvp-guest-tab {
+    min-height: 52px;
+    padding: 8px 10px;
+    gap: 3px;
+  }
+
+  .rsvp-tab-name {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .rsvp-guest-tab small {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+
+  .rsvp-guest {
+    padding: 16px 12px;
+  }
+
+  .rsvp-guest h4 {
+    scroll-margin-top: 24px;
+  }
+
+  .rsvp-choice-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .rsvp-choice-row label {
+    justify-content: flex-start;
+    overflow-wrap: anywhere;
+    gap: 6px;
+    padding: 8px 7px;
+    font-size: 13px;
+    min-height: 48px;
+  }
+
+  .rsvp-food {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 16px;
+    padding-top: 15px;
+  }
+
+  .rsvp-dietary-choices label {
+    min-height: 44px;
+  }
+
+  .rsvp-actions {
+    margin-top: 16px;
+    gap: 8px;
+  }
+
+  .rsvp-actions .rsvp-next,
+  .rsvp-actions .rsvp-primary-action {
+    flex: 1 1 115px;
+    min-width: 0;
+    padding-inline: 9px;
+  }
+
+  .rsvp-save-hint {
+    text-align: left;
+  }
+
+  /* Keep the page-turn controls on the book cover, not on the paper. */
+  .storybook-sticky {
+    padding: 38px 20px 40px;
+  }
+
+  .storybook-intro {
+    margin-bottom: 22px;
+  }
+
+  .storybook-intro .storybook-desktop-intro {
+    display: none;
+  }
+
+  .storybook-intro .storybook-mobile-intro {
+    display: block;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .storybook-mobile-book {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .storybook-mobile-leaves {
+    position: relative;
+    display: grid;
+    perspective: 1300px;
+    isolation: isolate;
+  }
+
+  .storybook-mobile-page {
+    grid-area: 1 / 1;
+    min-height: clamp(400px, 108vw, 460px);
+    padding: 18px 20px 42px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .storybook-mobile-turning-page {
+    z-index: 2;
+    pointer-events: none;
+    animation: storybook-turn-forward 620ms cubic-bezier(.45,.06,.4,1) both;
+    transform-origin: left center;
+  }
+
+  .storybook-mobile-turning-page.turn-previous {
+    animation-name: storybook-turn-backward;
+    transform-origin: right center;
+  }
+
+  .storybook-mobile-turning-page::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 40%, #76502b38);
+    animation: storybook-turn-shade 620ms ease both;
+  }
+
+  .storybook-mobile-turning-page.turn-previous::after {
+    background: linear-gradient(270deg, transparent 40%, #76502b38);
+  }
+
+  /* The round handles sit on the cover, outside the usable page area. */
+  .storybook-mobile-edge-controls {
+    position: absolute;
+    z-index: 5;
+    top: 50%;
+    inset-inline: -10px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .storybook-mobile-edge-button {
+    appearance: none;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid #b99b76;
+    border-radius: 50%;
+    background: #f2e5ce;
+    color: #754b32;
+    box-shadow: 0 2px 5px #34251d45, inset 0 0 0 3px #e2cda8;
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .storybook-mobile-edge-button.edge-next {
+    background: #934f37;
+    color: #fff4df;
+    border-color: #70412f;
+    box-shadow: 0 2px 5px #34251d45, inset 0 0 0 3px #bd8b64;
+  }
+
+  .storybook-mobile-edge-button span {
+    font: normal 34px/1 Georgia, serif;
+    transform: translateY(-2px);
+  }
+
+  .storybook-mobile-edge-button:not(:disabled):active {
+    filter: brightness(.92);
+  }
+
+  .storybook-mobile-edge-button:focus-visible {
+    outline: 2px solid #b96e4b;
+    outline-offset: 3px;
+  }
+
+  .storybook-mobile-edge-button:disabled {
+    opacity: .65;
+    cursor: default;
+  }
+
+  .storybook-mobile-edge-button[data-at-end="true"] {
+    visibility: hidden;
+  }
+
+  .storybook-mobile-polaroid {
+    margin: 16px auto 20px;
+    padding-bottom: 19px;
+  }
+
+  .storybook-mobile-polaroid img {
+    height: clamp(175px, 49vw, 235px);
+  }
+
+  .storybook-mobile-caption .storybook-description {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .storybook-mobile-flower {
+    opacity: .42;
+    bottom: -14px;
+    right: 2px;
+    width: 58px;
+    height: 72px;
+  }
+
+  .storybook-turn-tab {
+    display: none;
+  }
+
+  .storybook-progress {
+    margin-top: 21px;
+  }
+}
+
+@media (max-width: 360px) {
+  .mobile-header-actions {
+    gap: 7px;
+  }
+
+  .rsvp-section > .wrap {
+    padding-inline: 8px;
+  }
+
+  .rsvp-form-wrap {
+    padding-inline: 11px;
+  }
+
+  .rsvp-choice-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The current sheet stays visible until it rotates edge-on, exposing the next
+   sheet below. Both directions use the same paper stack. */
+@keyframes storybook-turn-forward {
+  0% { transform: rotateY(0); box-shadow: 5px 6px 13px #49352235; }
+  100% { transform: rotateY(-96deg); box-shadow: 16px 8px 28px #49352255; }
+}
+
+@keyframes storybook-turn-backward {
+  0% { transform: rotateY(0); box-shadow: -5px 6px 13px #49352235; }
+  100% { transform: rotateY(96deg); box-shadow: -16px 8px 28px #49352255; }
+}
+
+@keyframes storybook-turn-shade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storybook-mobile-turning-page,
+  .storybook-mobile-turning-page::after {
+    animation: none;
+  }
+
+  .storybook-mobile-turning-page {
+    visibility: hidden;
+  }
+}

@@ -93,6 +93,10 @@ h2 {
 em {
   font-weight: 400;
 }
+h2 em,
+h3 em {
+  font-style: normal;
+}
 .wrap {
   max-width: 1380px;
   width: calc(100% - 112px);
@@ -499,7 +503,6 @@ em {
   margin-bottom: 65px;
 }
 .evening-title h2 {
-  font-style: italic;
   font-size: clamp(40px, 4.5vw, 66px);
   text-align: center;
 }
@@ -538,7 +541,6 @@ em {
 }
 .evening h3 {
   font-size: 46px;
-  font-style: italic;
   margin: 12px 0 17px;
 }
 .evening-grid p {
@@ -1675,19 +1677,14 @@ footer small {
   font-weight: 400;
   color: #62654a;
 }
-.rsvp-guest-rail {
-  display: flex;
+.rsvp-guest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
   gap: 6px;
-  overflow-x: auto;
-  padding: 5px 3px 9px;
-  scrollbar-width: thin;
-  scrollbar-color: #8c9473 transparent;
-  margin: 0 -3px 13px;
+  margin: 5px 0 13px;
 }
 .rsvp-form-wrap .rsvp-guest-tab {
-  flex: 1 0 122px;
   min-width: 0;
-  max-width: 210px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;

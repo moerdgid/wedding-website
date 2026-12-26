@@ -48,7 +48,6 @@ const wedding = {
         description: "It all started during our junior year of high school.",
         photo: "/images/scrapbook/firstdating.webp",
         objectPosition: "center 60%",
-
       },
       {
         date: "Fall, 2020",
@@ -60,7 +59,8 @@ const wedding = {
       {
         date: "Spring, 2021",
         title: "Onto the next chapter",
-        description: "We graduated from Rockford, ready for the next big steps.",
+        description:
+          "We graduated from Rockford, ready for the next big steps.",
         photo: "/images/scrapbook/hsgrad.webp",
         objectPosition: "center 25%",
       },
@@ -74,21 +74,24 @@ const wedding = {
       {
         date: "Spring, 2025",
         title: "B.S. Psychology",
-        description: "Maggie earned her degree in Psychology from Grand Valley.",
+        description:
+          "Maggie earned her degree in Psychology from Grand Valley.",
         photo: "/images/scrapbook/maggiegrad.webp",
         objectPosition: "center 20%",
       },
       {
         date: "Spring, 2026",
         title: "B.S. Computer Science",
-        description: "Gideon followed with a degree in Computer Science.",
+        description:
+          "Gideon earned his degree in Computer Science from Grand Valley.",
         photo: "/images/scrapbook/gidgrad.webp",
         objectPosition: "center 30%",
       },
       {
         date: "July, 2026",
         title: "A place of our own",
-        description: "We moved into our first apartment together in downtown Grand Rapids.",
+        description:
+          "We moved into our first apartment together in downtown Grand Rapids.",
         photo: "/images/apartment.webp",
         objectPosition: "center 60%",
       },
@@ -101,8 +104,9 @@ const wedding = {
       },
       {
         date: "Winter, 2026",
-        title: "Master of Occupational Therapy",
-        description: "Maggie earned her Master's of Occupational Science and Therapy from Grand Valley.",
+        title: "M.S. Occupational Therapy",
+        description:
+          "Maggie earned her Master's of Occupational Science and Therapy from Grand Valley.",
         photo: "/images/maggieMSOT.webp",
         objectPosition: "center 37%",
       },
@@ -195,11 +199,7 @@ function Star({ className = "" }: { className?: string }) {
 function Mirrorball() {
   return (
     <div className="mirrorball" aria-hidden="true">
-      <img
-        src="/images/disco-ball.webp"
-        alt=""
-        className="disco-ball-image"
-      />
+      <img src="/images/disco-ball.webp" alt="" className="disco-ball-image" />
       <Star className="ball-star" />
     </div>
   );
@@ -241,17 +241,25 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const items = document.querySelectorAll<HTMLElement>(".reveal-on-scroll");
-    if (!("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -25px 0px" });
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      items.forEach((item) => item.classList.add("is-visible"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -25px 0px" },
+    );
     items.forEach((item) => observer.observe(item));
     return () => observer.disconnect();
   }, []);
@@ -301,15 +309,20 @@ export default function App() {
           M<span>&</span>G
         </a>
 
-        <button
-          className="menu-toggle"
-          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          aria-expanded={menuOpen}
-          aria-controls="main-navigation"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          {menuOpen ? "Close −" : "Menu +"}
-        </button>
+        <div className="mobile-header-actions">
+          <a className="mobile-rsvp-link" href="#rsvp" onClick={closeMenu}>
+            RSVP <span aria-hidden="true">↗</span>
+          </a>
+          <button
+            className="menu-toggle"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={menuOpen}
+            aria-controls="main-navigation"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? "Close −" : "Menu +"}
+          </button>
+        </div>
 
         <nav
           id="main-navigation"
@@ -338,7 +351,10 @@ export default function App() {
       </header>
 
       <main id="main">
-        <section className="hero wrap reveal-on-scroll" aria-labelledby="hero-title">
+        <section
+          className="hero wrap reveal-on-scroll"
+          aria-labelledby="hero-title"
+        >
           <div className="hero-copy">
             <Mirrorball />
             <p className="eyebrow">{wedding.hero.eyebrow}</p>
@@ -367,9 +383,17 @@ export default function App() {
               type="button"
               className="postcard-flip-button"
               onClick={() => setPostcardFlipped((flipped) => !flipped)}
-              aria-label={postcardFlipped ? "Show our engagement photo" : "Flip postcard to see our Save the Date"}
+              aria-label={
+                postcardFlipped
+                  ? "Show our engagement photo"
+                  : "Flip postcard to see our Save the Date"
+              }
               aria-pressed={postcardFlipped}
-              title={postcardFlipped ? "Flip back to photo" : "Flip to see our Save the Date"}
+              title={
+                postcardFlipped
+                  ? "Flip back to photo"
+                  : "Flip to see our Save the Date"
+              }
             >
               <span className="postcard-flip-inner">
                 <span className="postcard-face postcard-front">
@@ -389,10 +413,12 @@ export default function App() {
             </button>
 
             <figcaption className="postcard-caption">
-              <span className="postcard-caption-copy">{wedding.hero.photoCaption}</span>
-              <span className="postcard-flip-hint" aria-hidden="true">
+              <span className="postcard-caption-copy">
+                {wedding.hero.photoCaption}
               </span>
-              <span className="postcard-caption-signature">{wedding.hero.photoSignature}</span>
+              <span className="postcard-caption-signature">
+                {wedding.hero.photoSignature}
+              </span>
             </figcaption>
 
             <div className="postmark" aria-hidden="true">
@@ -404,14 +430,23 @@ export default function App() {
               </div>
             </div>
 
-            <img className="postcard-flowers pressed-wildflowers" src="/images/pressed-wildflowers.webp" alt="" aria-hidden="true" />
+            <img
+              className="postcard-flowers pressed-wildflowers"
+              src="/images/pressed-wildflowers.webp"
+              alt=""
+              aria-hidden="true"
+            />
           </figure>
         </section>
 
         <div className="checker" aria-hidden="true" />
 
-        <section id="celebration" className="intro wrap section-space reveal-on-scroll">
-          <a className="record-art record-playlist-link"
+        <section
+          id="celebration"
+          className="intro wrap section-space reveal-on-scroll"
+        >
+          <a
+            className="record-art record-playlist-link"
             href="https://open.spotify.com/playlist/4QZaTBvMGhKPL7mBlbZXHr?si=WkKw8HiiS7-ap-Jw8ptnTw"
             target="_blank"
             rel="noopener noreferrer"
@@ -427,7 +462,21 @@ export default function App() {
               </div>
             </div>
             <span className="record-note">Our favorite tunes...</span>
-            <span className="record-discovery" aria-hidden="true">Give it a spin <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
+            <span className="record-discovery" aria-hidden="true">
+              <span className="record-desktop-label">Give it a spin</span>
+              <span className="record-mobile-label">
+                Listen on Spotify
+              </span>{" "}
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M3 13 13 3M5 3h8v8"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
             <Star className="record-star" />
           </a>
 
@@ -443,8 +492,12 @@ export default function App() {
             <p>{wedding.celebration.description}</p>
 
             <div className="celebration-countdown" aria-live="off">
-              <span className="celebration-countdown-number">{days === null ? "· · ·" : days}</span>
-              <span className="celebration-countdown-label">{days === 0 ? "Today is the day" : "days until we celebrate"}</span>
+              <span className="celebration-countdown-number">
+                {days === null ? "· · ·" : days}
+              </span>
+              <span className="celebration-countdown-label">
+                {days === 0 ? "Today is the day" : "days until we celebrate"}
+              </span>
             </div>
 
             <div className="intro-date">
@@ -457,7 +510,9 @@ export default function App() {
         </section>
 
         <section className="evening" aria-labelledby="evening-heading">
-          <span className="evening-corner-flower" aria-hidden="true"><img src="/images/pressed-wildflowers.webp" alt="" /></span>
+          <span className="evening-corner-flower" aria-hidden="true">
+            <img src="/images/pressed-wildflowers.webp" alt="" />
+          </span>
           <div className="wrap">
             <div className="evening-title">
               <Star />
@@ -478,7 +533,6 @@ export default function App() {
                 </article>
               ))}
             </div>
-
           </div>
         </section>
 
@@ -488,7 +542,10 @@ export default function App() {
 
         <div className="checker" aria-hidden="true" />
 
-        <section id="travel" className="travel wrap section-space reveal-on-scroll">
+        <section
+          id="travel"
+          className="travel wrap section-space reveal-on-scroll"
+        >
           <div>
             <p className="eyebrow">{wedding.travel.eyebrow}</p>
 
@@ -530,19 +587,43 @@ export default function App() {
           </div>
         </section>
 
-        <section id="registry" className="registry-section reveal-on-scroll" aria-labelledby="registry-heading">
+        <section
+          id="registry"
+          className="registry-section reveal-on-scroll"
+          aria-labelledby="registry-heading"
+        >
           <p className="eyebrow">A little note on gifts</p>
-          <h2 id="registry-heading">Your presence is <em>our present.</em></h2>
-          <p>Celebrating with you is what matters most to us. For those who have asked, we’ve put together a registry.</p>
-          <a className="registry-link" href="https://www.myregistry.com/wedding-registry/gideon-moerdyk-and-maggie-redinger-grand-rapids-michigan/5799891" target="_blank" rel="noopener noreferrer">
+          <h2 id="registry-heading">
+            Your presence is <em>our present.</em>
+          </h2>
+          <p>
+            Celebrating with you is what matters most to us. For those who have
+            asked, we’ve put together a registry.
+          </p>
+          <a
+            className="registry-link"
+            href="https://www.myregistry.com/wedding-registry/gideon-moerdyk-and-maggie-redinger-grand-rapids-michigan/5799891"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             View our registry <span aria-hidden="true">↗</span>
           </a>
         </section>
 
         <section id="rsvp" className="rsvp-section">
           <div className="rsvp-frame" aria-hidden="true" />
-          <img className="rsvp-flowers rsvp-flowers-left pressed-wildflowers" src="/images/pressed-wildflowers.webp" alt="" aria-hidden="true" />
-          <img className="rsvp-flowers rsvp-flowers-right pressed-wildflowers" src="/images/pressed-wildflowers-blue.webp" alt="" aria-hidden="true" />
+          <img
+            className="rsvp-flowers rsvp-flowers-left pressed-wildflowers"
+            src="/images/pressed-wildflowers.webp"
+            alt=""
+            aria-hidden="true"
+          />
+          <img
+            className="rsvp-flowers rsvp-flowers-right pressed-wildflowers"
+            src="/images/pressed-wildflowers-blue.webp"
+            alt=""
+            aria-hidden="true"
+          />
 
           <div className="wrap">
             <div className="rsvp-heading">
@@ -571,7 +652,11 @@ export default function App() {
             <RSVPForm status={rsvpStatus} />
 
             <div className="rsvp-footer">
-              <a className="calendar-link" href="/maggie-and-gideon.ics" download>
+              <a
+                className="calendar-link"
+                href="/maggie-and-gideon.ics"
+                download
+              >
                 Save the date to your calendar ↗
               </a>
               <p className="countdown" aria-live="off">

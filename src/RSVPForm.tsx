@@ -14,8 +14,8 @@ type Invitation = { id: string; label: string; guests: Guest[]; mealOptions: Mea
 type SearchResult = { id: string; label: string; names: string[] };
 
 function guestStatus(guest: Guest, mealOptions: MealOption[]) {
-  if (guest.attending === null) return "Not answered";
-  if (!guest.attending) return "Not attending";
+  if (guest.attending === false) return "Not attending";
+  if (guest.attending !== true) return "Not answered";
   return mealOptions.some((option) => option.id === guest.pizza)
     ? "Attending"
     : "Choose pizza";
@@ -47,7 +47,6 @@ export default function RSVPForm({ status }: { status: RSVPStatus }) {
   const [hasSearched, setHasSearched] = useState(false);
   const [activeGuestIndex, setActiveGuestIndex] = useState(0);
   const formRef = useRef<HTMLDivElement>(null);
-  const guestRailRef = useRef<HTMLDivElement>(null);
   const guestHeadingRef = useRef<HTMLHeadingElement>(null);
   const focusGuestHeading = useRef(false);
 
@@ -58,23 +57,13 @@ export default function RSVPForm({ status }: { status: RSVPStatus }) {
     : 0;
   const allComplete = guestCount > 0 && completeCount === guestCount;
 
-  // Keep the selected name visible without scrolling the whole page.
+  // Move focus to the selected reply card after advancing to the next guest.
   useEffect(() => {
-    const rail = guestRailRef.current;
-    const selected = rail?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
-    if (rail && selected) {
-      const railRect = rail.getBoundingClientRect();
-      const buttonRect = selected.getBoundingClientRect();
-      if (buttonRect.left < railRect.left + 4) {
-        rail.scrollLeft += buttonRect.left - railRect.left - 4;
-      } else if (buttonRect.right > railRect.right - 4) {
-        rail.scrollLeft += buttonRect.right - railRect.right + 4;
-      }
-    }
     if (focusGuestHeading.current) {
       const heading = guestHeadingRef.current;
       heading?.focus({ preventScroll: true });
-      if (heading && heading.getBoundingClientRect().top < 24) {
+      if (heading && (heading.getBoundingClientRect().top < 90 ||
+        heading.getBoundingClientRect().bottom > window.innerHeight)) {
         heading.scrollIntoView({ block: "nearest", behavior: "auto" });
       }
       focusGuestHeading.current = false;
@@ -197,7 +186,7 @@ export default function RSVPForm({ status }: { status: RSVPStatus }) {
       setError("Please complete each guest's response before saving.");
       return;
     }
-    if (!guestCount || loading || saved) return;
+    if (!allComplete || loading || saved) return;
     setLoading(true);
     setError("");
     try {
@@ -343,8 +332,7 @@ export default function RSVPForm({ status }: { status: RSVPStatus }) {
                     <span aria-live="polite">{completeCount} of {guestCount} complete</span>
                   </div>
                   <div
-                    className="rsvp-guest-rail"
-                    ref={guestRailRef}
+                    className="rsvp-guest-grid"
                     role="group"
                     aria-label="Choose a guest"
                   >
@@ -467,35 +455,32 @@ export default function RSVPForm({ status }: { status: RSVPStatus }) {
               )}
 
               <div className="rsvp-actions">
-                {activeGuestIndex > 0 ? (
+                {guestCount > 1 && !allComplete && (
                   <button
                     type="button"
-                    className="rsvp-back"
-                    disabled={loading}
-                    onClick={() => showGuest(activeGuestIndex - 1, true)}
-                  >
-                    ← Previous guest
-                  </button>
-                ) : null}
-                {guestCount > 1 && !allComplete ? (
-                  <button
-                    type="button"
-                    className="rsvp-primary-action"
-                    disabled={loading}
+                    className="rsvp-next"
+                    disabled={loading || !activeGuest || !isComplete(activeGuest, invitation.mealOptions)}
                     onClick={nextGuest}
                   >
                     Next guest →
                   </button>
-                ) : (
-                  <button
-                    type="submit"
-                    className="rsvp-primary-action"
-                    disabled={loading || guestCount === 0}
-                  >
-                    {loading ? "Saving..." : guestCount === 1 ? "Save response" : "Save responses"} ↗
-                  </button>
                 )}
+                <button
+                  type="submit"
+                  className="rsvp-primary-action"
+                  disabled={loading || !allComplete}
+                  aria-describedby={!allComplete ? "rsvp-save-hint" : undefined}
+                >
+                  {loading ? "Saving..." : guestCount === 1 ? "Save response" : "Save responses"} ↗
+                </button>
               </div>
+              {!allComplete && guestCount > 0 && (
+                <p className="rsvp-save-hint" id="rsvp-save-hint">
+                  {guestCount > 1
+                    ? "Complete every guest’s response to save."
+                    : "Complete your response to save."}
+                </p>
+              )}
             </form>
           )}
         </>

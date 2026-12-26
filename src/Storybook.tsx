@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type TouchEvent } from "react";
 import "./storybook.css";
 
 type StoryEvent = {
@@ -9,13 +9,43 @@ type StoryEvent = {
   objectPosition?: string;
 };
 
+type MobileTurn = { from: number; direction: "next" | "previous" };
+
+function MobilePage({ event, index, total }: { event?: StoryEvent; index: number; total: number }) {
+  return (
+    <>
+      <div className="storybook-mobile-topline">
+        <span>CHAPTER {String(index + 1).padStart(2, "0")} OF {String(total).padStart(2, "0")}</span>
+        <i className="storybook-glimmer" aria-hidden="true" />
+      </div>
+      <div className="storybook-mobile-polaroid">
+        <img
+          src={event?.photo || "/images/fav1.jpg"}
+          alt={event?.title || "Our story"}
+          loading="lazy"
+          decoding="async"
+          style={{ objectPosition: event?.objectPosition ?? "center center" }}
+        />
+        <span>M &amp; G · {event?.date.split(", ").at(-1)}</span>
+      </div>
+      <div className="storybook-mobile-caption">
+        <p className="storybook-date">{event?.date}</p>
+        <h3>{event?.title}</h3>
+        <p className="storybook-description">{event?.description}</p>
+      </div>
+      <img className="storybook-mobile-flower" src="/images/pressed-wildflowers-blue.webp" alt="" />
+    </>
+  );
+}
+
 export default function Storybook({ events }: { events: StoryEvent[] }) {
   const [page, setPage] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
   const [ready, setReady] = useState(false);
   const [turning, setTurning] = useState<number | null>(null);
+  const [mobileTurn, setMobileTurn] = useState<MobileTurn | null>(null);
   const turningRef = useRef(false);
-  const touchStart = useRef<number | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -32,24 +62,81 @@ export default function Storybook({ events }: { events: StoryEvent[] }) {
   }, []);
 
   const goToPage = (direction: number) => {
-    const mobileLayout = window.matchMedia("(max-width: 700px)").matches;
-    if (turningRef.current && !mobileLayout) return;
+    if (turningRef.current) return;
     const next = Math.max(0, Math.min(events.length - 1, page + direction));
     if (next === page) return;
+
+    const mobileLayout = window.matchMedia("(max-width: 760px)").matches;
+    const motionReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (mobileLayout) {
+      if (!motionReduced) {
+        // The outgoing sheet keeps its original key and lifts off the next page.
+        turningRef.current = true;
+        setMobileTurn({ from: page, direction: direction > 0 ? "next" : "previous" });
+      }
+      setPage(next);
+      return;
+    }
+
     const sheetIndex = direction > 0 ? page : next;
     turningRef.current = true;
     setTurning(sheetIndex);
     setPage(next);
-    if (mobileLayout || reduceMotion) {
-      // Mobile uses a separate page view, so no desktop sheet transition fires.
+    if (reduceMotion) {
       turningRef.current = false;
       setTurning(null);
     }
   };
+
   const finishTurn = () => {
     turningRef.current = false;
     setTurning(null);
   };
+
+  const finishMobileTurn = () => {
+    turningRef.current = false;
+    setMobileTurn(null);
+  };
+
+  // Recover if a transition is interrupted by a resize or tab switch.
+  useEffect(() => {
+    if (turning === null) return;
+    const timeout = window.setTimeout(() => {
+      turningRef.current = false;
+      setTurning(null);
+    }, 1100);
+    return () => window.clearTimeout(timeout);
+  }, [turning]);
+
+  useEffect(() => {
+    if (!mobileTurn) return;
+    const timeout = window.setTimeout(() => {
+      turningRef.current = false;
+      setMobileTurn(null);
+    }, 850);
+    return () => window.clearTimeout(timeout);
+  }, [mobileTurn]);
+
+  function startSwipe(event: TouchEvent<HTMLElement>) {
+    const touch = event.touches[0];
+    touchStart.current = event.touches.length === 1 && touch
+      ? { x: touch.clientX, y: touch.clientY }
+      : null;
+  }
+
+  function endSwipe(event: TouchEvent<HTMLElement>) {
+    const start = touchStart.current;
+    touchStart.current = null;
+    const touch = event.changedTouches[0];
+    if (!start || !touch) return;
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+      goToPage(dx < 0 ? 1 : -1);
+    }
+  }
+
   const current = page;
   const turn = (index: number) => index < page ? 1 : 0;
   const progress = events.length > 1 ? page / (events.length - 1) : 0;
@@ -66,8 +153,11 @@ export default function Storybook({ events }: { events: StoryEvent[] }) {
           <h2>
             How we got <em>here.</em>
           </h2>
-          <p>
+          <p className="storybook-desktop-intro">
             A few favorite chapters from our story, collected along the way.
+          </p>
+          <p className="storybook-mobile-intro">
+            Swipe or tap the arrows to see all {events.length} photos.
           </p>
         </div>
         <div className="storybook-stage">
@@ -79,13 +169,9 @@ export default function Storybook({ events }: { events: StoryEvent[] }) {
               if (event.key === "ArrowRight") { event.preventDefault(); goToPage(1); }
               if (event.key === "ArrowLeft") { event.preventDefault(); goToPage(-1); }
             }}
-            onTouchStart={(event) => { touchStart.current = event.touches[0]?.clientX ?? null; }}
-            onTouchEnd={(event) => {
-              if (touchStart.current === null) return;
-              const delta = (event.changedTouches[0]?.clientX ?? touchStart.current) - touchStart.current;
-              if (Math.abs(delta) > 55) goToPage(delta < 0 ? 1 : -1);
-              touchStart.current = null;
-            }}
+            onTouchStart={startSwipe}
+            onTouchEnd={endSwipe}
+            onTouchCancel={() => { touchStart.current = null; }}
           >
             <div className="storybook-cover" aria-hidden="true" />
             <div className="storybook-binding" aria-hidden="true" />
@@ -146,7 +232,8 @@ export default function Storybook({ events }: { events: StoryEvent[] }) {
                       <img
                         src={event.photo || "/images/fav1.jpg"}
                         alt={event.title}
-                        loading={index < 2 ? "eager" : "lazy"}
+                        loading="lazy"
+                        decoding="async"
                         style={{ objectPosition: event.objectPosition ?? "center center" }}
                       />
                       <span>M &amp; G · {event.date.split(", ").at(-1)}</span>
@@ -169,26 +256,51 @@ export default function Storybook({ events }: { events: StoryEvent[] }) {
             })}
             <div className="storybook-spine" aria-hidden="true" />
           </div>
-          <div className="storybook-mobile-book" aria-label="Our story, one chapter at a time">
-            <div className="storybook-mobile-page" key={page}>
-              <div className="storybook-mobile-topline">
-                <span>CHAPTER {String(page + 1).padStart(2, "0")}</span>
-                <i className="storybook-glimmer" aria-hidden="true" />
-              </div>
-              <div className="storybook-mobile-polaroid">
-                <img
-                  src={events[page]?.photo || "/images/fav1.jpg"}
-                  alt={events[page]?.title || "Our story"}
-                  style={{ objectPosition: events[page]?.objectPosition ?? "center center" }}
-                />
-                <span>M &amp; G · {events[page]?.date.split(", ").at(-1)}</span>
-              </div>
-              <div className="storybook-mobile-caption">
-                <p className="storybook-date">{events[page]?.date}</p>
-                <h3>{events[page]?.title}</h3>
-                <p className="storybook-description">{events[page]?.description}</p>
-              </div>
-              <img className="storybook-mobile-flower" src="/images/pressed-wildflowers-blue.webp" alt="" />
+          <div
+            className="storybook-mobile-book"
+            aria-label="Our story, one chapter at a time"
+            onTouchStart={startSwipe}
+            onTouchEnd={endSwipe}
+            onTouchCancel={() => { touchStart.current = null; }}
+          >
+            <div className="storybook-mobile-leaves">
+              {(mobileTurn ? [page, mobileTurn.from] : [page]).map((index) => {
+                const outgoing = mobileTurn?.from === index;
+                return (
+                  <div
+                    key={index}
+                    className={`storybook-mobile-page${outgoing ? ` storybook-mobile-turning-page turn-${mobileTurn?.direction}` : ""}`}
+                    aria-hidden={outgoing}
+                    onAnimationEnd={(event) => {
+                      if (outgoing && event.target === event.currentTarget) finishMobileTurn();
+                    }}
+                  >
+                    <MobilePage event={events[index]} index={index} total={events.length} />
+                  </div>
+                );
+              })}
+            </div>
+            <div className="storybook-mobile-edge-controls" role="group" aria-label="Turn scrapbook pages">
+              <button
+                type="button"
+                className="storybook-mobile-edge-button edge-prev"
+                onClick={() => goToPage(-1)}
+                disabled={page === 0 || mobileTurn !== null}
+                aria-label="Turn to previous chapter"
+                data-at-end={page === 0}
+              >
+                <span aria-hidden="true">‹</span>
+              </button>
+              <button
+                type="button"
+                className="storybook-mobile-edge-button edge-next"
+                onClick={() => goToPage(1)}
+                disabled={page === events.length - 1 || mobileTurn !== null}
+                aria-label="Turn to next chapter"
+                data-at-end={page === events.length - 1}
+              >
+                <span aria-hidden="true">›</span>
+              </button>
             </div>
           </div>
           <button
@@ -212,7 +324,7 @@ export default function Storybook({ events }: { events: StoryEvent[] }) {
           className="storybook-progress"
           aria-label={`Chapter ${current + 1} of ${events.length}`}
         >
-          <span>
+          <span aria-live="polite" aria-atomic="true">
             {String(current + 1).padStart(2, "0")} /{" "}
             {String(events.length).padStart(2, "0")}
           </span>
