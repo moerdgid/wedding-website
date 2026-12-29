@@ -8,6 +8,7 @@ type Guest = {
   pizza: string | null;
   glutenFree: boolean;
   vegan: boolean;
+  dietaryNotes: string;
 };
 type MealOption = { id: string; label: string };
 type Invitation = { id: string; label: string; guests: Guest[]; mealOptions: MealOption[] };
@@ -195,12 +196,13 @@ export default function RSVPForm({ status }: { status: RSVPStatus }) {
         body: JSON.stringify({
           invitationId: invitation.id,
           guests: invitation.guests.map(
-            ({ id, attending, pizza, glutenFree, vegan }) => ({
+            ({ id, attending, pizza, glutenFree, vegan, dietaryNotes }) => ({
               id,
               attending,
               pizza: attending ? pizza : null,
               glutenFree: attending && glutenFree,
               vegan: attending && vegan,
+              dietaryNotes: attending ? dietaryNotes.trim() : null,
             }),
           ),
         }),
@@ -393,6 +395,7 @@ export default function RSVPForm({ status }: { status: RSVPStatus }) {
                               pizza: null,
                               glutenFree: false,
                               vegan: false,
+                              dietaryNotes: "",
                             })
                           }
                         />
@@ -449,6 +452,23 @@ export default function RSVPForm({ status }: { status: RSVPStatus }) {
                           </label>
                         </div>
                       </fieldset>
+                      <div className="rsvp-allergies">
+                        <label htmlFor={`allergies-${activeGuest.id}`}>
+                          Food allergies (optional)
+                        </label>
+                        <input
+                          id={`allergies-${activeGuest.id}`}
+                          type="text"
+                          value={activeGuest.dietaryNotes}
+                          onChange={(e) =>
+                            update(activeGuest.id, { dietaryNotes: e.target.value })
+                          }
+                          placeholder="e.g. Peanuts, dairy"
+                          maxLength={150}
+                          disabled={loading}
+                          autoComplete="off"
+                        />
+                      </div>
                     </div>
                   )}
                 </section>

@@ -7,6 +7,7 @@ type Answer = {
   pizza: string | null;
   gluten_free: boolean;
   vegan: boolean;
+  dietary_notes: string | null;
 };
 
 export const onRequestPost = (context: Context) =>
@@ -32,6 +33,10 @@ export const onRequestPost = (context: Context) =>
         (guest.attending && (typeof guest.pizza !== "string" ||
           !guest.pizza.length || guest.pizza.length > 100)))
         return json({ error: "Please complete each guest response." }, 400);
+      if (guest.attending && typeof guest.dietaryNotes !== "string")
+        return json({ error: "Please refresh the page and try again." }, 400);
+      if (guest.attending && guest.dietaryNotes.length > 150)
+        return json({ error: "Please keep food allergies to 150 characters or fewer." }, 400);
       seen.add(guest.id);
       answers.push({
         id: guest.id,
@@ -39,6 +44,7 @@ export const onRequestPost = (context: Context) =>
         pizza: guest.attending ? guest.pizza : null,
         gluten_free: guest.attending && guest.glutenFree,
         vegan: guest.attending && guest.vegan,
+        dietary_notes: guest.attending ? guest.dietaryNotes.trim() || null : null,
       });
     }
 
@@ -46,7 +52,7 @@ export const onRequestPost = (context: Context) =>
     const saved = await sql`
       WITH submitted AS (
         SELECT * FROM JSONB_TO_RECORDSET(${JSON.stringify(answers)}::jsonb)
-          AS a(id integer, attending boolean, pizza text, gluten_free boolean, vegan boolean)
+          AS a(id integer, attending boolean, pizza text, gluten_free boolean, vegan boolean, dietary_notes text)
       ), expected AS (
         SELECT id FROM wedding.guests WHERE invitation_id = ${id}
       ), valid AS (
@@ -70,8 +76,8 @@ export const onRequestPost = (context: Context) =>
           )
       )
       INSERT INTO wedding.rsvps
-        (guest_id, attending, meal_option_id, gluten_free, vegan, updated_at)
-      SELECT s.id, s.attending, s.pizza, s.gluten_free, s.vegan, NOW()
+        (guest_id, attending, meal_option_id, gluten_free, vegan, dietary_notes, updated_at)
+      SELECT s.id, s.attending, s.pizza, s.gluten_free, s.vegan, s.dietary_notes, NOW()
       FROM submitted s CROSS JOIN valid
       ORDER BY s.id
       ON CONFLICT (guest_id) DO UPDATE SET
@@ -79,6 +85,7 @@ export const onRequestPost = (context: Context) =>
         meal_option_id = EXCLUDED.meal_option_id,
         gluten_free = EXCLUDED.gluten_free,
         vegan = EXCLUDED.vegan,
+        dietary_notes = EXCLUDED.dietary_notes,
         updated_at = EXCLUDED.updated_at
       RETURNING guest_id
     `;

@@ -15,7 +15,8 @@ export const onRequestPost = (context: Context) =>
         SELECT g.id, BTRIM(g.first_name || ' ' || g.last_name) AS name,
           r.attending, r.meal_option_id AS pizza,
           COALESCE(r.gluten_free, false) AS "glutenFree",
-          COALESCE(r.vegan, false) AS vegan
+          COALESCE(r.vegan, false) AS vegan,
+          COALESCE(r.dietary_notes, '') AS "dietaryNotes"
         FROM wedding.guests g
         LEFT JOIN wedding.rsvps r ON r.guest_id = g.id
         WHERE g.invitation_id = ${id}

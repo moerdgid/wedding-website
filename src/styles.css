@@ -1811,6 +1811,32 @@ footer small {
   color: var(--rsvp-olive);
   cursor: pointer;
 }
+.rsvp-allergies {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.rsvp-allergies label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+.rsvp-form-wrap .rsvp-allergies input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 1px solid #a99d83;
+  border-radius: 3px;
+  background: #ebdfc9;
+  font-size: 16px;
+}
+.rsvp-form-wrap .rsvp-allergies input:disabled {
+  cursor: not-allowed;
+  opacity: .7;
+}
 .rsvp-dietary-choices {
   display: flex;
   flex-wrap: wrap;
