@@ -67,15 +67,17 @@
 
   /* Keep the primary guest actions reachable from anywhere on the page. */
   .site-header.wrap {
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 100;
     margin: 0;
     width: 100%;
     max-width: none;
     height: 64px;
     padding: 0 16px;
-    background: #353e2b;
+    background-color: #353e2b;
     border-bottom: 1px solid #f5edda35;
   }
 
@@ -108,7 +110,7 @@
     border-radius: 24px;
     font-size: 12px;
     font-weight: 600;
-    letter-spacing: .045em;
+    letter-spacing: 0.045em;
   }
 
   .site-header .menu-toggle {
@@ -116,7 +118,7 @@
     min-height: 44px;
     padding: 7px 13px;
     font-size: 11px;
-    letter-spacing: .07em;
+    letter-spacing: 0.07em;
   }
 
   .site-header .nav.open {
@@ -167,7 +169,7 @@
     width: clamp(47px, 12vw, 72px);
     height: clamp(75px, 18vw, 108px);
     z-index: -1;
-    opacity: .9;
+    opacity: 0.9;
   }
 
   .hero h1 {
@@ -222,7 +224,7 @@
     width: 100%;
     margin: 0 auto 6px;
     aspect-ratio: auto;
-    transform: rotate(-.5deg);
+    transform: rotate(-0.5deg);
     background: #e9b6bf;
   }
 
@@ -367,7 +369,8 @@
 
   /* Larger full-screen photos, with easy-to-reach navigation. */
   .gallery-viewer {
-    padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+    padding: max(14px, env(safe-area-inset-top)) 14px
+      max(14px, env(safe-area-inset-bottom));
     overscroll-behavior: contain;
   }
 
@@ -595,7 +598,8 @@
   .storybook-mobile-turning-page {
     z-index: 2;
     pointer-events: none;
-    animation: storybook-turn-forward 620ms cubic-bezier(.45,.06,.4,1) both;
+    animation: storybook-turn-forward 620ms cubic-bezier(0.45, 0.06, 0.4, 1)
+      both;
     transform-origin: left center;
   }
 
@@ -643,7 +647,9 @@
     border-radius: 50%;
     background: #f2e5ce;
     color: #754b32;
-    box-shadow: 0 2px 5px #34251d45, inset 0 0 0 3px #e2cda8;
+    box-shadow:
+      0 2px 5px #34251d45,
+      inset 0 0 0 3px #e2cda8;
     cursor: pointer;
     pointer-events: auto;
     -webkit-tap-highlight-color: transparent;
@@ -653,16 +659,20 @@
     background: #934f37;
     color: #fff4df;
     border-color: #70412f;
-    box-shadow: 0 2px 5px #34251d45, inset 0 0 0 3px #bd8b64;
+    box-shadow:
+      0 2px 5px #34251d45,
+      inset 0 0 0 3px #bd8b64;
   }
 
   .storybook-mobile-edge-button span {
-    font: normal 34px/1 Georgia, serif;
+    font:
+      normal 34px/1 Georgia,
+      serif;
     transform: translateY(-2px);
   }
 
   .storybook-mobile-edge-button:not(:disabled):active {
-    filter: brightness(.92);
+    filter: brightness(0.92);
   }
 
   .storybook-mobile-edge-button:focus-visible {
@@ -671,7 +681,7 @@
   }
 
   .storybook-mobile-edge-button:disabled {
-    opacity: .65;
+    opacity: 0.65;
     cursor: default;
   }
 
@@ -694,7 +704,7 @@
   }
 
   .storybook-mobile-flower {
-    opacity: .42;
+    opacity: 0.42;
     bottom: -14px;
     right: 2px;
     width: 58px;
@@ -731,18 +741,34 @@
 /* The current sheet stays visible until it rotates edge-on, exposing the next
    sheet below. Both directions use the same paper stack. */
 @keyframes storybook-turn-forward {
-  0% { transform: rotateY(0); box-shadow: 5px 6px 13px #49352235; }
-  100% { transform: rotateY(-96deg); box-shadow: 16px 8px 28px #49352255; }
+  0% {
+    transform: rotateY(0);
+    box-shadow: 5px 6px 13px #49352235;
+  }
+  100% {
+    transform: rotateY(-96deg);
+    box-shadow: 16px 8px 28px #49352255;
+  }
 }
 
 @keyframes storybook-turn-backward {
-  0% { transform: rotateY(0); box-shadow: -5px 6px 13px #49352235; }
-  100% { transform: rotateY(96deg); box-shadow: -16px 8px 28px #49352255; }
+  0% {
+    transform: rotateY(0);
+    box-shadow: -5px 6px 13px #49352235;
+  }
+  100% {
+    transform: rotateY(96deg);
+    box-shadow: -16px 8px 28px #49352255;
+  }
 }
 
 @keyframes storybook-turn-shade {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
