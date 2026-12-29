@@ -71,7 +71,7 @@
 
   /* Keep the primary guest actions reachable from anywhere on the page. */
   .site-header.wrap {
-    position: fixed;
+    position: sticky;
     top: 0;
     left: 0;
     right: 0;
@@ -79,8 +79,8 @@
     margin: 0;
     width: 100%;
     max-width: none;
-    height: 64px;
-    padding: 0 16px;
+    height: 56px;
+    padding: 0 16px 4px;
     background-color: #353e2b;
     border-bottom: 1px solid #f5edda35;
   }
@@ -159,7 +159,7 @@
 
   .hero.wrap {
     gap: 30px;
-    padding-top: 24px;
+    padding-top: 44px;
     padding-bottom: 42px;
   }
 
@@ -168,7 +168,7 @@
   }
 
   .hero .mirrorball {
-    top: -28px;
+    top: -18px;
     left: 0;
     width: clamp(47px, 12vw, 72px);
     height: clamp(75px, 18vw, 108px);
