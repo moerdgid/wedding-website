@@ -61,6 +61,10 @@
     scroll-padding-top: 80px;
   }
 
+  body::after {
+    z-index: 90;
+  }
+
   .skip-link:focus {
     z-index: 101;
   }
